@@ -1,1253 +1,1450 @@
-# 1. Create clean, human-readable style.css
-cat << 'EOF' > style.css
-/* =========================================================
-   A.R.I.S.E. INITIATIVE - SHARED STYLESHEET
-   ========================================================= */
-
-*, *::before, *::after {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
-}
-
-:root {
-  --blue-accent: #4f7fd6;
-  --navy-dark: #0f325d;
-  --navy-mid: #2f5ea8;
-  --sky-blue: #67c7ff;
-  --sky-light: #a0dcff;
-  --bg-light: #f4f7fb;
-  --bg-muted: #e6edf6;
-  --white: #ffffff;
-  --text-dark: #0f172a;
-  --text-mid: #556375;
-  --text-light: #7b8a9e;
-  --hero-start: #091b33;
-  --hero-end: #102c52;
-  --surface: #eef4fb;
-}
-
-body {
-  font-family: 'DM Sans', sans-serif;
-  background: linear-gradient(180deg, var(--bg-light) 0%, #e8edf4 100%);
-  color: var(--text-dark);
-  overflow-x: hidden;
-  min-height: 100vh;
-  display: flex;
-  flex-direction: column;
-}
-
-main {
-  flex: 1;
-  animation: pageFadeIn 0.35s ease;
-}
-
-@keyframes pageFadeIn {
-  from { opacity: 0; transform: translateY(10px); }
-  to { opacity: 1; transform: translateY(0); }
-}
-
-/* -------------------- NAVIGATION BAR -------------------- */
-nav {
-  position: fixed;
-  top: 0;
-  left: 0;
-  right: 0;
-  z-index: 100;
-  background: rgba(10, 18, 35, 0.96);
-  backdrop-filter: blur(14px);
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 0 4vw;
-  height: 64px;
-  border-bottom: 1px solid rgba(103, 199, 255, 0.18);
-}
-
-.nav-brand {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  text-decoration: none;
-}
-
-.nav-brand img {
-  width: 42px;
-  height: 42px;
-  border-radius: 50%;
-  object-fit: cover;
-}
-
-.nav-logo {
-  font-family: 'Cormorant Garamond', serif;
-  font-weight: 700;
-  font-size: 1.3rem;
-  color: var(--sky-light);
-  letter-spacing: 0.1em;
-}
-
-.nav-links {
-  display: flex;
-  gap: 2rem;
-  list-style: none;
-  align-items: center;
-}
-
-.nav-links a {
-  color: rgba(247, 243, 236, 0.8);
-  text-decoration: none;
-  font-size: 0.78rem;
-  font-weight: 500;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  transition: color 0.2s;
-  padding-bottom: 4px;
-  border-bottom: 2px solid transparent;
-}
-
-.nav-links a:hover,
-.nav-links a.active-link {
-  color: var(--sky-light);
-  border-bottom-color: var(--sky-blue);
-}
-
-.nav-cta {
-  background: var(--sky-blue);
-  color: var(--white) !important;
-  padding: 0.4rem 1.1rem !important;
-  border-radius: 2px;
-  border-bottom: none !important;
-  transition: background 0.2s !important;
-}
-
-.nav-cta:hover,
-.nav-cta.active-link {
-  background: var(--sky-light) !important;
-  color: var(--navy-dark) !important;
-}
-
-.hamburger {
-  display: none;
-  flex-direction: column;
-  gap: 5px;
-  cursor: pointer;
-  background: none;
-  border: none;
-  padding: 4px;
-}
-
-.hamburger span {
-  width: 24px;
-  height: 2px;
-  background: var(--sky-light);
-  display: block;
-  transition: 0.3s;
-}
-
-/* -------------------- BUTTONS -------------------- */
-.btn-primary {
-  background: var(--sky-blue);
-  color: var(--white);
-  padding: 0.8rem 1.8rem;
-  font-family: 'DM Sans', sans-serif;
-  font-size: 0.8rem;
-  font-weight: 600;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  text-decoration: none;
-  border: none;
-  cursor: pointer;
-  border-radius: 2px;
-  transition: background 0.2s, transform 0.2s;
-  display: inline-block;
-}
-
-.btn-primary:hover {
-  background: var(--sky-light);
-  color: var(--navy-dark);
-  transform: translateY(-1px);
-}
-
-.btn-outline {
-  background: transparent;
-  color: var(--bg-light);
-  padding: 0.8rem 1.8rem;
-  font-family: 'DM Sans', sans-serif;
-  font-size: 0.8rem;
-  font-weight: 600;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  text-decoration: none;
-  border: 1px solid rgba(247, 243, 236, 0.3);
-  border-radius: 2px;
-  transition: border-color 0.2s, color 0.2s, transform 0.2s;
-  display: inline-block;
-}
-
-.btn-outline:hover {
-  border-color: var(--sky-blue);
-  color: var(--sky-blue);
-  transform: translateY(-1px);
-}
-
-/* -------------------- SHARED SECTION HEADINGS -------------------- */
-section {
-  padding: 120px 5vw 90px;
-  min-height: calc(100vh - 80px);
-}
-
-.sub-section {
-  padding: 90px 5vw;
-  min-height: auto;
-}
-
-.section-label {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.6rem;
-  font-size: 0.7rem;
-  font-weight: 600;
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
-  color: var(--blue-accent);
-  margin-bottom: 1rem;
-}
-
-.section-label::before {
-  content: '';
-  display: block;
-  width: 22px;
-  height: 1px;
-  background: var(--blue-accent);
-}
-
-.section-title {
-  font-family: 'Cormorant Garamond', serif;
-  font-size: clamp(2rem, 3.5vw, 3.2rem);
-  font-weight: 400;
-  line-height: 1.15;
-  color: var(--navy-dark);
-  margin-bottom: 1.5rem;
-}
-
-.section-title em {
-  font-style: italic;
-  color: var(--sky-blue);
-}
-
-/* -------------------- HOME HERO -------------------- */
-#home {
-  min-height: calc(100vh - 80px);
-  background: linear-gradient(180deg, var(--hero-start), var(--hero-end));
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  position: relative;
-  overflow: hidden;
-  padding: 120px 5vw 80px;
-}
-
-.hero-bg {
-  position: absolute;
-  inset: 0;
-  background-image:
-    radial-gradient(circle at 20% 45%, rgba(103, 199, 255, 0.08) 0%, transparent 45%),
-    radial-gradient(circle at 80% 20%, rgba(67, 126, 214, 0.10) 0%, transparent 40%),
-    linear-gradient(rgba(103, 199, 255, 0.05) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(103, 199, 255, 0.05) 1px, transparent 1px);
-  background-size: auto, auto, 90px 90px, 90px 90px;
-  pointer-events: none;
-}
-
-.hero-inner {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  align-items: center;
-  gap: 60px;
-  position: relative;
-  max-width: 1200px;
-}
-
-.hero-eyebrow {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.6rem;
-  font-size: 0.72rem;
-  font-weight: 600;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-  color: var(--sky-blue);
-  margin-bottom: 1.5rem;
-}
-
-.hero-eyebrow::before {
-  content: '';
-  display: block;
-  width: 28px;
-  height: 1px;
-  background: var(--sky-blue);
-} 
-
-.hero-title {
-  font-family: 'Cormorant Garamond', serif;
-  font-size: clamp(2.8rem, 5.5vw, 5.5rem);
-  font-weight: 300;
-  line-height: 1.05;
-  color: var(--bg-light);
-  margin-bottom: 1.2rem;
-}
-
-.hero-title span {
-  font-style: italic;
-  color: var(--sky-light);
-  font-weight: 400;
-}
-
-.hero-sub {
-  font-size: 1rem;
-  line-height: 1.75;
-  color: rgba(247, 243, 236, 0.65);
-  max-width: 500px;
-  margin-bottom: 2rem;
-  font-weight: 300;
-}
-
-.hero-tagline {
-  font-family: 'Cormorant Garamond', serif;
-  font-style: italic;
-  font-size: 1.15rem;
-  color: var(--sky-light);
-  margin-bottom: 2.5rem;
-}
-
-.hero-actions {
-  display: flex;
-  gap: 1rem;
-  flex-wrap: wrap;
-}
-
-.hero-stats {
-  display: flex;
-  gap: 2.5rem;
-  margin-top: 3rem;
-}
-
-.hero-stat-num {
-  font-family: 'Cormorant Garamond', serif;
-  font-size: 2.5rem;
-  font-weight: 300;
-  color: var(--sky-light);
-  line-height: 1;
-}
-
-.hero-stat-label {
-  font-size: 0.68rem;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: rgba(247, 243, 236, 0.5);
-  margin-top: 0.3rem;
-}
-
-/* -------------------- ABOUT & FRAMEWORK -------------------- */
-#about-section {
-  background: var(--surface);
-  padding-top: 120px;
-}
-
-.about-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 70px;
-  align-items: start;
-  margin-top: 50px;
-}
-
-.about-text p {
-  font-size: 1rem;
-  line-height: 1.8;
-  color: var(--text-mid);
-  margin-bottom: 1.1rem;
-  font-weight: 300;
-}
-
-.about-text strong {
-  color: var(--navy-dark);
-  font-weight: 600;
-}
-
-.mission-box {
-  background: var(--navy-dark);
-  padding: 2.2rem;
-  border-radius: 2px;
-  margin-bottom: 1.2rem;
-  position: relative;
-  overflow: hidden;
-}
-
-.mission-box::before {
-  content: '"';
-  font-family: 'Cormorant Garamond', serif;
-  font-size: 7rem;
-  color: rgba(201, 146, 42, 0.12);
-  position: absolute;
-  top: -1rem;
-  left: 1rem;
-  line-height: 1;
-  pointer-events: none;
-}
-
-.mission-box h3 {
-  font-family: 'Cormorant Garamond', serif;
-  font-size: 0.72rem;
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
-  color: var(--sky-blue);
-  margin-bottom: 0.8rem;
-}
-
-.mission-box p {
-  font-size: 0.95rem;
-  line-height: 1.7;
-  color: rgba(247, 243, 236, 0.85);
-  font-weight: 300;
-  position: relative;
-}
-
-#arise {
-  background: var(--bg-muted);
-}
-
-.arise-grid {
-  display: grid;
-  grid-template-columns: repeat(5, 1fr);
-  gap: 1px;
-  background: rgba(26, 107, 60, 0.15);
-  margin-top: 50px;
-  border: 1px solid rgba(26, 107, 60, 0.15);
-  border-radius: 2px;
-  overflow: hidden;
-}
-
-.arise-card {
-  background: var(--white);
-  padding: 2.2rem 1.5rem;
-  transition: background 0.3s, transform 0.3s;
-}
-
-.arise-card:hover {
-  background: var(--navy-dark);
-  transform: translateY(-4px);
-}
-
-.arise-letter {
-  font-family: 'Cormorant Garamond', serif;
-  font-size: 3.5rem;
-  font-weight: 300;
-  color: var(--sky-blue);
-  line-height: 1;
-  margin-bottom: 0.6rem;
-}
-
-.arise-word {
-  font-size: 0.72rem;
-  font-weight: 700;
-  letter-spacing: 0.15em;
-  text-transform: uppercase;
-  color: var(--blue-accent);
-  margin-bottom: 0.7rem;
-  transition: color 0.3s;
-}
-
-.arise-desc {
-  font-size: 0.85rem;
-  line-height: 1.6;
-  color: var(--text-light);
-  font-weight: 300;
-  transition: color 0.3s;
-}
-
-.arise-card:hover .arise-word {
-  color: var(--sky-light);
-}
-
-.arise-card:hover .arise-desc {
-  color: rgba(247, 243, 236, 0.75);
-}
-
-/* -------------------- PROGRAMS -------------------- */
-#programs {
-  background: var(--surface);
-}
-
-.programs-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 1.8rem;
-  margin-top: 50px;
-}
-
-.program-card {
-  background: var(--white);
-  border: 1px solid rgba(26, 107, 60, 0.12);
-  border-radius: 2px;
-  padding: 2.2rem;
-  transition: border-color 0.3s, box-shadow 0.3s;
-}
-
-.program-card:hover {
-  border-color: var(--blue-accent);
-  box-shadow: 0 8px 40px rgba(26, 107, 60, 0.08);
-}
-
-.program-num {
-  font-family: 'Cormorant Garamond', serif;
-  font-size: 3rem;
-  font-weight: 300;
-  color: rgba(201, 146, 42, 0.2);
-  line-height: 1;
-  margin-bottom: 0.8rem;
-}
-
-.program-title {
-  font-family: 'Cormorant Garamond', serif;
-  font-size: 1.5rem;
-  font-weight: 600;
-  color: var(--navy-dark);
-  margin-bottom: 1rem;
-}
-
-.program-items {
-  list-style: none;
-  display: flex;
-  flex-direction: column;
-  gap: 0.5rem;
-}
-
-.program-items li {
-  font-size: 0.88rem;
-  color: var(--text-mid);
-  font-weight: 300;
-  padding-left: 1rem;
-  position: relative;
-}
-
-.program-items li::before {
-  content: '→';
-  position: absolute;
-  left: 0;
-  color: var(--sky-blue);
-  font-size: 0.75rem;
-}
-
-/* -------------------- BABIKORA GUTE -------------------- */
-#babikora {
-  background: linear-gradient(135deg, #091b33 0%, #0f2a4a 100%);
-  position: relative;
-  overflow: hidden;
-}
-
-#babikora::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background:
-    radial-gradient(circle at 70% 40%, rgba(103, 199, 255, 0.08) 0%, transparent 55%),
-    radial-gradient(circle at 20% 80%, rgba(79, 127, 214, 0.10) 0%, transparent 50%);
-  pointer-events: none;
-}
-
-.babikora-inner {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 70px;
-  align-items: center;
-  position: relative;
-}
-
-.babikora-logo-wrap {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-}
-
-.babikora-logo-wrap img {
-  width: 280px;
-  height: 280px;
-  object-fit: contain;
-  border-radius: 50%;
-  border: 3px solid rgba(103, 199, 255, 0.22);
-  background: rgba(9, 27, 51, 0.65);
-  padding: 10px;
-  box-shadow: 0 0 60px rgba(103, 199, 255, 0.16);
-}
-
-#babikora .section-label { color: var(--sky-blue); }
-#babikora .section-label::before { background: var(--sky-blue); }
-#babikora .section-title { color: var(--bg-light); }
-
-.babikora-desc {
-  font-size: 1rem;
-  line-height: 1.8;
-  color: rgba(247, 243, 236, 0.7);
-  font-weight: 300;
-  margin-bottom: 1.5rem;
-}
-
-.babikora-badges {
-  display: flex;
-  gap: 0.75rem;
-  flex-wrap: wrap;
-  margin-bottom: 2rem;
-}
-
-.badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.4rem;
-  background: rgba(103, 199, 255, 0.10);
-  border: 1px solid rgba(103, 199, 255, 0.22);
-  color: var(--sky-light);
-  font-size: 0.78rem;
-  font-weight: 500;
-  padding: 0.4rem 0.9rem;
-  border-radius: 20px;
-}
-
-.babikora-links {
-  display: flex;
-  gap: 1rem;
-  flex-wrap: wrap;
-}
-
-.babikora-link {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  padding: 0.75rem 1.4rem;
-  border-radius: 2px;
-  font-size: 0.82rem;
-  font-weight: 600;
-  letter-spacing: 0.06em;
-  text-decoration: none;
-  transition: transform 0.2s, opacity 0.2s;
-}
-
-.babikora-link:hover {
-  transform: translateY(-2px);
-  opacity: 0.9;
-}
-
-.babikora-link.fb { background: #1877f2; color: white; }
-.babikora-link.ig { background: linear-gradient(135deg, #833ab4, #fd1d1d, #fcb045); color: white; }
-
-/* -------------------- CHAMPIONSHIP -------------------- */
-#championship {
-  background: var(--bg-muted);
-}
-
-.championship-grid {
-  display: grid;
-  grid-template-columns: 1fr 1.3fr;
-  gap: 60px;
-  align-items: start;
-  margin-top: 50px;
-}
-
-.championship-poster img {
-  width: 100%;
-  border-radius: 4px;
-  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
-}
-
-.championship-info h3 {
-  font-family: 'Cormorant Garamond', serif;
-  font-size: 1.8rem;
-  color: var(--navy-dark);
-  margin-bottom: 1rem;
-}
-
-.championship-info p {
-  font-size: 0.95rem;
-  line-height: 1.75;
-  color: var(--text-mid);
-  font-weight: 300;
-  margin-bottom: 1.2rem;
-}
-
-.champ-detail {
-  display: flex;
-  align-items: flex-start;
-  gap: 0.75rem;
-  padding: 0.9rem 1.1rem;
-  background: var(--white);
-  border-radius: 2px;
-  border-left: 3px solid var(--sky-blue);
-  margin-bottom: 0.75rem;
-}
-
-.champ-detail-icon { font-size: 1rem; flex-shrink: 0; }
-.champ-detail p { margin: 0; font-size: 0.88rem; }
-.champ-detail strong { color: var(--navy-dark); font-weight: 600; }
-
-/* -------------------- IMPACT & GALLERY -------------------- */
-#impact {
-  background: var(--surface);
-}
-
-.impact-stats {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 1.5rem;
-  margin-bottom: 50px;
-}
-
-.impact-stat {
-  background: var(--bg-muted);
-  padding: 2rem;
-  border-radius: 2px;
-  border-bottom: 3px solid var(--sky-blue);
-  text-align: center;
-}
-
-.impact-num {
-  font-family: 'Cormorant Garamond', serif;
-  font-size: 2.8rem;
-  font-weight: 300;
-  color: var(--navy-dark);
-  line-height: 1;
-  margin-bottom: 0.4rem;
-}
-
-.impact-label {
-  font-size: 0.78rem;
-  color: var(--text-light);
-  font-weight: 500;
-  letter-spacing: 0.04em;
-  line-height: 1.4;
-}
-
-.gallery-title {
-  font-family: 'Cormorant Garamond', serif;
-  font-size: 1.6rem;
-  color: var(--navy-dark);
-  margin-bottom: 1.5rem;
-}
-
-.gallery-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  grid-auto-rows: 240px;
-  gap: 10px;
-  border-radius: 4px;
-  overflow: hidden;
-}
-
-.gallery-item {
-  overflow: hidden;
-  position: relative;
-  cursor: pointer;
-  background: #111;
-}
-
-.gallery-item img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  transition: transform 0.5s;
-  display: block;
-}
-
-.gallery-item:hover img { transform: scale(1.07); }
-.gallery-item.tall { grid-row: span 2; }
-.gallery-item.wide { grid-column: span 2; }
-
-.gallery-caption {
-  position: absolute;
-  bottom: 0;
-  left: 0;
-  right: 0;
-  padding: 1rem;
-  background: linear-gradient(transparent, rgba(0, 0, 0, 0.7));
-  color: white;
-  font-size: 0.78rem;
-  opacity: 0;
-  transition: opacity 0.3s;
-  letter-spacing: 0.04em;
-}
-
-.gallery-item:hover .gallery-caption { opacity: 1; }
-
-.accomplishments {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 1rem;
-  margin-top: 2rem;
-}
-
-.accomplishment {
-  display: flex;
-  align-items: flex-start;
-  gap: 0.75rem;
-  padding: 1rem 1.2rem;
-  background: var(--bg-muted);
-  border-radius: 2px;
-  border-left: 3px solid var(--blue-accent);
-}
-
-.accomplishment-icon { font-size: 1rem; flex-shrink: 0; }
-.accomplishment p { font-size: 0.88rem; color: var(--text-mid); font-weight: 300; line-height: 1.5; }
-
-/* -------------------- THE CENTER & GOALS -------------------- */
-#center-section {
-  background: var(--navy-dark);
-  position: relative;
-  overflow: hidden;
-  padding-top: 120px;
-}
-
-#center-section::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background-image:
-    radial-gradient(circle at 80% 50%, rgba(201, 146, 42, 0.1) 0%, transparent 50%),
-    linear-gradient(rgba(201, 146, 42, 0.03) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(201, 146, 42, 0.03) 1px, transparent 1px);
-  background-size: auto, 60px 60px, 60px 60px;
-  pointer-events: none;
-}
-
-#center-section .section-label { color: var(--sky-blue); }
-#center-section .section-label::before { background: var(--sky-blue); }
-#center-section .section-title { color: var(--bg-light); }
-
-.center-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 70px;
-  align-items: center;
-  margin-top: 50px;
-  position: relative;
-}
-
-.center-features {
-  display: flex;
-  flex-direction: column;
-  gap: 1rem;
-}
-
-.center-feature {
-  display: flex;
-  align-items: flex-start;
-  gap: 1rem;
-  padding: 1.1rem 1.4rem;
-  background: rgba(103, 199, 255, 0.08);
-  border: 1px solid rgba(103, 199, 255, 0.18);
-  border-radius: 2px;
-  transition: background 0.2s, border-color 0.2s;
-}
-
-.center-feature:hover {
-  background: rgba(103, 199, 255, 0.12);
-  border-color: rgba(103, 199, 255, 0.28);
-}
-
-.center-feature-icon { font-size: 1.3rem; flex-shrink: 0; margin-top: 2px; }
-.center-feature-text h4 { font-size: 0.88rem; font-weight: 600; color: var(--sky-light); margin-bottom: 0.25rem; }
-.center-feature-text p { font-size: 0.83rem; color: rgba(247, 243, 236, 0.6); font-weight: 300; line-height: 1.5; }
-
-.center-highlight {
-  background: rgba(103, 199, 255, 0.10);
-  border: 1px solid rgba(103, 199, 255, 0.20);
-  border-radius: 2px;
-  padding: 2.2rem;
-}
-
-.center-highlight h3 {
-  font-family: 'Cormorant Garamond', serif;
-  font-size: 1.7rem;
-  color: var(--sky-light);
-  margin-bottom: 1rem;
-  line-height: 1.2;
-}
-
-.center-highlight p {
-  font-size: 0.93rem;
-  line-height: 1.75;
-  color: rgba(247, 243, 236, 0.75);
-  font-weight: 300;
-  margin-bottom: 1.2rem;
-}
-
-.launch-badge {
-  display: inline-block;
-  background: var(--sky-blue);
-  color: white;
-  font-size: 0.68rem;
-  font-weight: 700;
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
-  padding: 0.35rem 0.9rem;
-  border-radius: 1px;
-  animation: pulse-badge 2s ease-in-out infinite;
-}
-
-@keyframes pulse-badge {
-  0%, 100% { opacity: 1; }
-  50% { opacity: 0.75; }
-}
-
-#goals {
-  background: var(--bg-muted);
-}
-
-.goals-timeline {
-  margin-top: 50px;
-  position: relative;
-  padding-left: 2rem;
-}
-
-.goals-timeline::before {
-  content: '';
-  position: absolute;
-  left: 0;
-  top: 8px;
-  bottom: 8px;
-  width: 2px;
-  background: linear-gradient(to bottom, var(--blue-accent), var(--sky-blue));
-}
-
-.goal-item {
-  position: relative;
-  padding: 0 0 2.2rem 2.5rem;
-}
-
-.goal-item::before {
-  content: '';
-  position: absolute;
-  left: -0.42rem;
-  top: 8px;
-  width: 10px;
-  height: 10px;
-  border-radius: 50%;
-  background: var(--sky-blue);
-  border: 2px solid var(--bg-muted);
-}
-
-.goal-year {
-  font-size: 0.68rem;
-  font-weight: 700;
-  letter-spacing: 0.15em;
-  text-transform: uppercase;
-  color: var(--sky-blue);
-  margin-bottom: 0.35rem;
-}
-
-.goal-text {
-  font-size: 0.97rem;
-  color: var(--text-mid);
-  font-weight: 300;
-  line-height: 1.6;
-}
-
-/* -------------------- CONTACT -------------------- */
-#contact {
-  background: var(--hero-start);
-  position: relative;
-  overflow: hidden;
-}
-
-#contact::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: radial-gradient(circle at 30% 70%, rgba(103, 199, 255, 0.10) 0%, transparent 50%);
-  pointer-events: none;
-}
-
-#contact .section-label { color: var(--sky-blue); }
-#contact .section-label::before { background: var(--sky-blue); }
-#contact .section-title { color: var(--bg-light); }
-
-.contact-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 70px;
-  margin-top: 50px;
-  position: relative;
-}
-
-.contact-info {
-  display: flex;
-  flex-direction: column;
-  gap: 1.4rem;
-}
-
-.contact-item {
-  display: flex;
-  align-items: flex-start;
-  gap: 1rem;
-}
-
-.contact-icon { font-size: 1.1rem; flex-shrink: 0; margin-top: 2px; }
-
-.contact-item-text label {
-  display: block;
-  font-size: 0.66rem;
-  font-weight: 700;
-  letter-spacing: 0.15em;
-  text-transform: uppercase;
-  color: var(--sky-blue);
-  margin-bottom: 0.25rem;
-}
-
-.contact-item-text a,
-.contact-item-text span {
-  font-size: 0.93rem;
-  color: rgba(247, 243, 236, 0.8);
-  text-decoration: none;
-  font-weight: 300;
-  transition: color 0.2s;
-  display: block;
-}
-
-.contact-item-text a:hover { color: var(--sky-light); }
-
-.social-section h4 {
-  font-size: 0.66rem;
-  font-weight: 700;
-  letter-spacing: 0.15em;
-  text-transform: uppercase;
-  color: var(--sky-blue);
-  margin-bottom: 0.75rem;
-}
-
-.social-links {
-  display: flex;
-  gap: 0.75rem;
-  flex-wrap: wrap;
-}
-
-.social-link {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  background: rgba(103, 199, 255, 0.10);
-  border: 1px solid rgba(103, 199, 255, 0.20);
-  color: rgba(247, 243, 236, 0.9);
-  font-size: 0.78rem;
-  font-weight: 500;
-  padding: 0.45rem 1rem;
-  border-radius: 2px;
-  text-decoration: none;
-  transition: background 0.2s, color 0.2s;
-}
-
-.social-link:hover {
-  background: var(--sky-blue);
-  color: white;
-}
-
-.contact-message {
-  background: rgba(103, 199, 255, 0.08);
-  border: 1px solid rgba(103, 199, 255, 0.16);
-  border-radius: 2px;
-  padding: 2.2rem;
-}
-
-.contact-message h3 {
-  font-family: 'Cormorant Garamond', serif;
-  font-size: 1.7rem;
-  color: var(--sky-light);
-  margin-bottom: 1rem;
-  line-height: 1.2;
-}
-
-.contact-message p {
-  font-size: 0.93rem;
-  line-height: 1.75;
-  color: rgba(247, 243, 236, 0.7);
-  font-weight: 300;
-  margin-bottom: 1.5rem;
-}
-
-/* -------------------- FOOTER -------------------- */
-footer {
-  background: #08162d;
-  padding: 2.5rem 5vw;
-  border-top: 1px solid rgba(103, 199, 255, 0.18);
-  margin-top: auto;
-}
-
-.footer-inner {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 1.5rem;
-}
-
-.footer-logo {
-  font-family: 'Cormorant Garamond', serif;
-  font-size: 1.1rem;
-  font-weight: 700;
-  color: var(--sky-blue);
-  letter-spacing: 0.1em;
-}
-
-.footer-tagline {
-  font-size: 0.78rem;
-  color: rgba(247, 243, 236, 0.35);
-  font-style: italic;
-  text-align: center;
-}
-
-.footer-right { text-align: right; }
-
-.footer-year {
-  font-size: 0.72rem;
-  color: rgba(247, 243, 236, 0.2);
-  letter-spacing: 0.05em;
-}
-
-.footer-social {
-  display: flex;
-  gap: 0.6rem;
-  justify-content: flex-end;
-  margin-bottom: 0.5rem;
-}
-
-.footer-social a {
-  color: rgba(247, 243, 236, 0.4);
-  font-size: 0.75rem;
-  text-decoration: none;
-  transition: color 0.2s;
-}
-
-.footer-social a:hover { color: var(--sky-blue); }
-
-/* -------------------- ANIMATIONS & RESPONSIVE -------------------- */
-.fade-up {
-  opacity: 0;
-  transform: translateY(24px);
-  transition: opacity 0.7s ease, transform 0.7s ease;
-}
-
-.fade-up.visible {
-  opacity: 1;
-  transform: translateY(0);
-}
-
-@media (max-width: 1000px) {
-  .hero-inner { grid-template-columns: 1fr; }
-  .about-grid, .center-grid, .contact-grid, .championship-grid { grid-template-columns: 1fr; gap: 40px; }
-  .babikora-inner { grid-template-columns: 1fr; gap: 40px; }
-  .babikora-logo-wrap { order: -1; }
-  .arise-grid { grid-template-columns: repeat(3, 1fr); }
-  .programs-grid { grid-template-columns: 1fr; }
-  .impact-stats { grid-template-columns: repeat(2, 1fr); }
-  .gallery-grid { grid-template-columns: 1fr 1fr; }
-  .accomplishments { grid-template-columns: 1fr; }
-}
-
-@media (max-width: 768px) {
-  .nav-links {
-    display: none;
-    position: absolute;
-    top: 64px;
-    left: 0;
-    right: 0;
-    background: rgba(10, 18, 35, 0.98);
-    flex-direction: column;
-    padding: 1.5rem 5vw;
-    gap: 1.2rem;
-    border-bottom: 1px solid rgba(103, 199, 255, 0.18);
-  }
-  .nav-links.open { display: flex; }
-  .hamburger { display: flex; }
-}
-
-@media (max-width: 640px) {
-  .arise-grid { grid-template-columns: 1fr 1fr; }
-  .gallery-grid { grid-template-columns: 1fr; grid-auto-rows: 220px; }
-  .gallery-item.tall, .gallery-item.wide { grid-column: span 1; grid-row: span 1; }
-  .hero-stats { gap: 1.5rem; }
-}
-EOF
-
-# 2. Create clean, human-readable script.js (automatically highlights active menu link!)
-cat << 'EOF' > script.js
-// Toggle mobile menu on smaller screens
-const navMenu = document.getElementById('navLinks');
-const hamburgerBtn = document.getElementById('hamburgerBtn');
-
-if (hamburgerBtn && navMenu) {
-  hamburgerBtn.addEventListener('click', () => {
-    navMenu.classList.toggle('open');
-  });
-}
-
-// Automatically highlight the active navigation link based on current page URL
-const currentPage = window.location.pathname.split('/').pop() || 'index.html';
-document.querySelectorAll('.nav-links a').forEach((link) => {
-  if (link.getAttribute('href') === currentPage) {
-    link.classList.add('active-link');
-  }
-});
-
-// Reveal fade-up animations when the page finishes loading
-window.addEventListener('DOMContentLoaded', () => {
-  document.querySelectorAll('.fade-up').forEach((element) => {
-    requestAnimationFrame(() => element.classList.add('visible'));
-  });
-});
-EOF
-
-# 3. Helper function to wrap page content with shared <head>, <nav>, and <footer>
-build_page() {
-  local filename="$1"
-  local page_title="$2"
-  local body_content="$3"
-
-  cat << EOF > "$filename"
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>${page_title}</title>
+  <title>A.R.I.S.E. Initiative — Gitega, Burundi</title>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css">
+  <style>
+    /* =========================================================
+       1. COLORS & BASE RESET
+       ========================================================= */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --blue: #4f7fd6;
+      --navy: #0f325d;
+      --sky: #67c7ff;
+      --sky-light: #a0dcff;
+      --bg-cream: #f4f7fb;
+      --bg-muted: #e6edf6;
+      --white: #ffffff;
+      --text-dark: #0f172a;
+      --text-mid: #556375;
+      --text-light: #7b8a9e;
+      --hero-top: #091b33;
+      --hero-bottom: #102c52;
+      --surface: #eef4fb;
+    }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: linear-gradient(180deg, var(--bg-cream) 0%, #e8edf4 100%);
+      color: var(--text-dark);
+      overflow-x: hidden;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* =========================================================
+       2. MULTI-PAGE SWITCHER (Shows only 1 page at a time)
+       ========================================================= */
+    .page {
+      display: none;
+      flex: 1;
+      animation: fadeIn 0.3s ease;
+    }
+
+    .page.active {
+      display: block;
+    }
+
+    #home.page.active {
+      display: flex;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* =========================================================
+       3. TOP NAVIGATION BAR
+       ========================================================= */
+    nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 100;
+      background: rgba(10, 18, 35, 0.96);
+      backdrop-filter: blur(14px);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 4vw;
+      height: 64px;
+      border-bottom: 1px solid rgba(103, 199, 255, 0.18);
+    }
+
+    .nav-brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+    }
+
+    .nav-brand img {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      object-fit: cover;
+    }
+
+    .nav-logo {
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 700;
+      font-size: 1.3rem;
+      color: var(--sky-light);
+      letter-spacing: 0.1em;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 1.8rem;
+      list-style: none;
+      align-items: center;
+    }
+
+    .nav-links a {
+      color: rgba(247, 243, 236, 0.8);
+      text-decoration: none;
+      font-size: 0.78rem;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding-bottom: 4px;
+      border-bottom: 2px solid transparent;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active-link {
+      color: var(--sky-light);
+      border-bottom-color: var(--sky);
+    }
+
+    .nav-cta {
+      background: var(--sky);
+      color: var(--white) !important;
+      padding: 0.4rem 1.1rem !important;
+      border-radius: 2px;
+      border-bottom: none !important;
+    }
+
+    .nav-cta:hover,
+    .nav-cta.active-link {
+      background: var(--sky-light) !important;
+      color: var(--navy) !important;
+    }
+
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      background: none;
+      border: none;
+      padding: 4px;
+    }
+
+    .hamburger span {
+      width: 24px;
+      height: 2px;
+      background: var(--sky-light);
+      display: block;
+    }
+
+    /* =========================================================
+       4. SHARED BUTTONS & SECTION HEADERS
+       ========================================================= */
+    section {
+      padding: 120px 5vw 90px;
+      min-height: calc(100vh - 80px);
+    }
+
+    .sub-section {
+      padding: 80px 5vw;
+      min-height: auto;
+    }
+
+    .section-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--blue);
+      margin-bottom: 1rem;
+    }
+
+    .section-label::before {
+      content: '';
+      display: block;
+      width: 22px;
+      height: 1px;
+      background: var(--blue);
+    }
+
+    .section-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2rem, 3.5vw, 3.2rem);
+      font-weight: 400;
+      line-height: 1.15;
+      color: var(--navy);
+      margin-bottom: 1.5rem;
+    }
+
+    .section-title em {
+      font-style: italic;
+      color: var(--sky);
+    }
+
+    .btn-primary {
+      background: var(--sky);
+      color: var(--white);
+      padding: 0.8rem 1.8rem;
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      text-decoration: none;
+      border-radius: 2px;
+      display: inline-block;
+      transition: background 0.2s, transform 0.2s;
+    }
+
+    .btn-primary:hover {
+      background: var(--sky-light);
+      color: var(--navy);
+      transform: translateY(-1px);
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--bg-cream);
+      padding: 0.8rem 1.8rem;
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      text-decoration: none;
+      border: 1px solid rgba(247, 243, 236, 0.3);
+      border-radius: 2px;
+      display: inline-block;
+      transition: border-color 0.2s, color 0.2s;
+    }
+
+    .btn-outline:hover {
+      border-color: var(--sky);
+      color: var(--sky);
+    }
+
+    /* =========================================================
+       5. PAGE 1: HOME
+       ========================================================= */
+    #home {
+      background: linear-gradient(180deg, var(--hero-top), var(--hero-bottom));
+      flex-direction: column;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background-image:
+        radial-gradient(circle at 20% 45%, rgba(103, 199, 255, 0.08) 0%, transparent 45%),
+        radial-gradient(circle at 80% 20%, rgba(67, 126, 214, 0.10) 0%, transparent 40%),
+        linear-gradient(rgba(103, 199, 255, 0.05) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(103, 199, 255, 0.05) 1px, transparent 1px);
+      background-size: auto, auto, 90px 90px, 90px 90px;
+      pointer-events: none;
+    }
+
+    .hero-inner {
+      position: relative;
+      max-width: 820px;
+    }
+
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--sky);
+      margin-bottom: 1.5rem;
+    }
+
+    .hero-eyebrow::before {
+      content: '';
+      width: 28px;
+      height: 1px;
+      background: var(--sky);
+    }
+
+    .hero-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2.8rem, 5.5vw, 5.5rem);
+      font-weight: 300;
+      line-height: 1.05;
+      color: var(--bg-cream);
+      margin-bottom: 1.2rem;
+    }
+
+    .hero-title span {
+      font-style: italic;
+      color: var(--sky-light);
+      font-weight: 400;
+    }
+
+    .hero-sub {
+      font-size: 1rem;
+      line-height: 1.75;
+      color: rgba(247, 243, 236, 0.7);
+      max-width: 540px;
+      margin-bottom: 1.5rem;
+      font-weight: 300;
+    }
+
+    .hero-tagline {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 1.2rem;
+      color: var(--sky-light);
+      margin-bottom: 2.2rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .hero-stats {
+      display: flex;
+      gap: 2.5rem;
+      margin-top: 3rem;
+    }
+
+    .hero-stat-num {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2.5rem;
+      font-weight: 300;
+      color: var(--sky-light);
+      line-height: 1;
+    }
+
+    .hero-stat-label {
+      font-size: 0.68rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: rgba(247, 243, 236, 0.55);
+      margin-top: 0.3rem;
+    }
+
+    /* =========================================================
+       6. PAGE 2: ABOUT & A.R.I.S.E. FRAMEWORK
+       ========================================================= */
+    #about-section {
+      background: var(--surface);
+      padding-top: 120px;
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      align-items: start;
+      margin-top: 40px;
+    }
+
+    .about-text p {
+      font-size: 1rem;
+      line-height: 1.8;
+      color: var(--text-mid);
+      margin-bottom: 1.1rem;
+      font-weight: 300;
+    }
+
+    .about-text strong {
+      color: var(--navy);
+      font-weight: 600;
+    }
+
+    .mission-box {
+      background: var(--navy);
+      padding: 2rem;
+      border-radius: 2px;
+      margin-bottom: 1.2rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .mission-box h3 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 0.75rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--sky);
+      margin-bottom: 0.7rem;
+    }
+
+    .mission-box p {
+      font-size: 0.95rem;
+      line-height: 1.7;
+      color: rgba(247, 243, 236, 0.88);
+      font-weight: 300;
+    }
+
+    #arise-framework {
+      background: var(--bg-muted);
+    }
+
+    .arise-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 1px;
+      background: rgba(26, 107, 60, 0.15);
+      margin-top: 40px;
+      border: 1px solid rgba(26, 107, 60, 0.15);
+      border-radius: 2px;
+      overflow: hidden;
+    }
+
+    .arise-card {
+      background: var(--white);
+      padding: 2rem 1.4rem;
+      transition: background 0.3s, transform 0.3s;
+    }
+
+    .arise-card:hover {
+      background: var(--navy);
+      transform: translateY(-4px);
+    }
+
+    .arise-letter {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 3.4rem;
+      font-weight: 300;
+      color: var(--sky);
+      line-height: 1;
+      margin-bottom: 0.6rem;
+    }
+
+    .arise-word {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--blue);
+      margin-bottom: 0.7rem;
+    }
+
+    .arise-desc {
+      font-size: 0.85rem;
+      line-height: 1.6;
+      color: var(--text-light);
+      font-weight: 300;
+    }
+
+    .arise-card:hover .arise-word { color: var(--sky-light); }
+    .arise-card:hover .arise-desc { color: rgba(247, 243, 236, 0.8); }
+
+    /* =========================================================
+       7. PAGE 3: PROGRAMS
+       ========================================================= */
+    #programs {
+      background: var(--surface);
+    }
+
+    .programs-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.8rem;
+      margin-top: 40px;
+    }
+
+    .program-card {
+      background: var(--white);
+      border: 1px solid rgba(26, 107, 60, 0.12);
+      border-radius: 2px;
+      padding: 2.2rem;
+      transition: border-color 0.3s, box-shadow 0.3s;
+    }
+
+    .program-card:hover {
+      border-color: var(--blue);
+      box-shadow: 0 8px 40px rgba(15, 50, 93, 0.08);
+    }
+
+    .program-num {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 3rem;
+      font-weight: 300;
+      color: rgba(79, 127, 214, 0.25);
+      line-height: 1;
+      margin-bottom: 0.8rem;
+    }
+
+    .program-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.5rem;
+      font-weight: 600;
+      color: var(--navy);
+      margin-bottom: 1rem;
+    }
+
+    .program-items {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+    }
+
+    .program-items li {
+      font-size: 0.9rem;
+      color: var(--text-mid);
+      font-weight: 300;
+      padding-left: 1.1rem;
+      position: relative;
+    }
+
+    .program-items li::before {
+      content: '→';
+      position: absolute;
+      left: 0;
+      color: var(--sky);
+    }
+
+    /* =========================================================
+       8. PAGE 4: BABIKORA GUTE
+       ========================================================= */
+    #babikora {
+      background: linear-gradient(135deg, #091b33 0%, #0f2a4a 100%);
+    }
+
+    .babikora-inner {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      align-items: center;
+    }
+
+    .babikora-logo-wrap {
+      display: flex;
+      justify-content: center;
+    }
+
+    .babikora-logo-wrap img {
+      width: 280px;
+      height: 280px;
+      object-fit: contain;
+      border-radius: 50%;
+      border: 3px solid rgba(103, 199, 255, 0.22);
+      background: rgba(9, 27, 51, 0.65);
+      padding: 10px;
+      box-shadow: 0 0 60px rgba(103, 199, 255, 0.16);
+    }
+
+    #babikora .section-label { color: var(--sky); }
+    #babikora .section-label::before { background: var(--sky); }
+    #babikora .section-title { color: var(--bg-cream); }
+
+    .babikora-desc {
+      font-size: 1rem;
+      line-height: 1.8;
+      color: rgba(247, 243, 236, 0.75);
+      font-weight: 300;
+      margin-bottom: 1.4rem;
+    }
+
+    .babikora-badges {
+      display: flex;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+      margin-bottom: 2rem;
+    }
+
+    .badge {
+      background: rgba(103, 199, 255, 0.10);
+      border: 1px solid rgba(103, 199, 255, 0.22);
+      color: var(--sky-light);
+      font-size: 0.78rem;
+      padding: 0.4rem 0.9rem;
+      border-radius: 20px;
+    }
+
+    .babikora-links {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .babikora-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.75rem 1.4rem;
+      border-radius: 2px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      text-decoration: none;
+      color: white;
+    }
+
+    .babikora-link.fb { background: #1877f2; }
+    .babikora-link.ig { background: linear-gradient(135deg, #833ab4, #fd1d1d, #fcb045); }
+
+    /* =========================================================
+       9. PAGE 5: CHAMPIONSHIP
+       ========================================================= */
+    #championship {
+      background: var(--bg-muted);
+    }
+
+    .championship-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.3fr;
+      gap: 50px;
+      align-items: start;
+      margin-top: 40px;
+    }
+
+    .championship-poster {
+      background: var(--navy);
+      color: var(--sky-light);
+      padding: 3rem 2rem;
+      border-radius: 4px;
+      text-align: center;
+      border: 1px solid rgba(103, 199, 255, 0.25);
+    }
+
+    .championship-poster h4 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.8rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .championship-poster p {
+      font-size: 0.85rem;
+      color: rgba(247, 243, 236, 0.7);
+    }
+
+    .championship-info h3 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.8rem;
+      color: var(--navy);
+      margin-bottom: 1rem;
+    }
+
+    .championship-info p {
+      font-size: 0.95rem;
+      line-height: 1.75;
+      color: var(--text-mid);
+      font-weight: 300;
+      margin-bottom: 1.2rem;
+    }
+
+    .champ-detail {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.75rem;
+      padding: 0.9rem 1.1rem;
+      background: var(--white);
+      border-radius: 2px;
+      border-left: 3px solid var(--sky);
+      margin-bottom: 0.75rem;
+    }
+
+    .champ-detail p { margin: 0; font-size: 0.88rem; }
+    .champ-detail strong { color: var(--navy); font-weight: 600; }
+
+    /* =========================================================
+       10. PAGE 6: IMPACT & GALLERY
+       ========================================================= */
+    #impact {
+      background: var(--surface);
+    }
+
+    .impact-stats {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1.5rem;
+      margin-bottom: 45px;
+    }
+
+    .impact-stat {
+      background: var(--bg-muted);
+      padding: 2rem;
+      border-radius: 2px;
+      border-bottom: 3px solid var(--sky);
+      text-align: center;
+    }
+
+    .impact-num {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2.8rem;
+      font-weight: 300;
+      color: var(--navy);
+      line-height: 1;
+      margin-bottom: 0.4rem;
+    }
+
+    .impact-label {
+      font-size: 0.78rem;
+      color: var(--text-light);
+      font-weight: 500;
+    }
+
+    .gallery-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.6rem;
+      color: var(--navy);
+      margin-bottom: 1.5rem;
+    }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      grid-auto-rows: 240px;
+      gap: 10px;
+      border-radius: 4px;
+      overflow: hidden;
+    }
+
+    .gallery-item {
+      overflow: hidden;
+      position: relative;
+      background: #111;
+    }
+
+    .gallery-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.5s;
+      display: block;
+    }
+
+    .gallery-item:hover img { transform: scale(1.07); }
+    .gallery-item.wide { grid-column: span 2; }
+
+    .gallery-caption {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      padding: 1rem;
+      background: linear-gradient(transparent, rgba(0, 0, 0, 0.75));
+      color: white;
+      font-size: 0.78rem;
+      opacity: 0;
+      transition: opacity 0.3s;
+    }
+
+    .gallery-item:hover .gallery-caption { opacity: 1; }
+
+    .accomplishments {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+      margin-top: 2rem;
+    }
+
+    .accomplishment {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.75rem;
+      padding: 1rem 1.2rem;
+      background: var(--bg-muted);
+      border-radius: 2px;
+      border-left: 3px solid var(--blue);
+    }
+
+    .accomplishment p {
+      font-size: 0.88rem;
+      color: var(--text-mid);
+      font-weight: 300;
+    }
+
+    /* =========================================================
+       11. PAGE 7: THE CENTER & STRATEGIC GOALS
+       ========================================================= */
+    #center-section {
+      background: var(--navy);
+      padding-top: 120px;
+    }
+
+    #center-section .section-label { color: var(--sky); }
+    #center-section .section-label::before { background: var(--sky); }
+    #center-section .section-title { color: var(--bg-cream); }
+
+    .center-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      align-items: center;
+      margin-top: 40px;
+    }
+
+    .center-features {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .center-feature {
+      display: flex;
+      align-items: flex-start;
+      gap: 1rem;
+      padding: 1.1rem 1.4rem;
+      background: rgba(103, 199, 255, 0.08);
+      border: 1px solid rgba(103, 199, 255, 0.18);
+      border-radius: 2px;
+    }
+
+    .center-feature-icon { font-size: 1.3rem; }
+    .center-feature-text h4 { font-size: 0.9rem; font-weight: 600; color: var(--sky-light); margin-bottom: 0.25rem; }
+    .center-feature-text p { font-size: 0.84rem; color: rgba(247, 243, 236, 0.65); font-weight: 300; }
+
+    .center-highlight {
+      background: rgba(103, 199, 255, 0.10);
+      border: 1px solid rgba(103, 199, 255, 0.20);
+      border-radius: 2px;
+      padding: 2.2rem;
+    }
+
+    .center-highlight h3 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.7rem;
+      color: var(--sky-light);
+      margin: 1.2rem 0 1rem;
+    }
+
+    .center-highlight p {
+      font-size: 0.93rem;
+      line-height: 1.75;
+      color: rgba(247, 243, 236, 0.78);
+      font-weight: 300;
+      margin-bottom: 1.2rem;
+    }
+
+    .launch-badge {
+      display: inline-block;
+      background: var(--sky);
+      color: white;
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      padding: 0.35rem 0.9rem;
+    }
+
+    #goals {
+      background: var(--bg-muted);
+    }
+
+    .goals-timeline {
+      margin-top: 40px;
+      position: relative;
+      padding-left: 2rem;
+    }
+
+    .goals-timeline::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 8px;
+      bottom: 8px;
+      width: 2px;
+      background: linear-gradient(to bottom, var(--blue), var(--sky));
+    }
+
+    .goal-item {
+      position: relative;
+      padding: 0 0 2rem 2.2rem;
+    }
+
+    .goal-item::before {
+      content: '';
+      position: absolute;
+      left: -0.42rem;
+      top: 8px;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--sky);
+    }
+
+    .goal-year {
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--sky);
+      margin-bottom: 0.35rem;
+    }
+
+    .goal-text {
+      font-size: 0.97rem;
+      color: var(--text-mid);
+      font-weight: 300;
+    }
+
+    /* =========================================================
+       12. PAGE 8: CONTACT
+       ========================================================= */
+    #contact {
+      background: var(--hero-top);
+    }
+
+    #contact .section-label { color: var(--sky); }
+    #contact .section-label::before { background: var(--sky); }
+    #contact .section-title { color: var(--bg-cream); }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      margin-top: 40px;
+    }
+
+    .contact-info {
+      display: flex;
+      flex-direction: column;
+      gap: 1.4rem;
+    }
+
+    .contact-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 1rem;
+    }
+
+    .contact-item-text label {
+      display: block;
+      font-size: 0.66rem;
+      font-weight: 700;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--sky);
+      margin-bottom: 0.25rem;
+    }
+
+    .contact-item-text a,
+    .contact-item-text span {
+      font-size: 0.95rem;
+      color: rgba(247, 243, 236, 0.85);
+      text-decoration: none;
+      font-weight: 300;
+      display: block;
+      margin-bottom: 0.2rem;
+    }
+
+    .contact-item-text a:hover { color: var(--sky-light); }
+
+    .social-section h4 {
+      font-size: 0.66rem;
+      font-weight: 700;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--sky);
+      margin-bottom: 0.75rem;
+    }
+
+    .social-links {
+      display: flex;
+      gap: 0.75rem;
+    }
+
+    .social-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(103, 199, 255, 0.10);
+      border: 1px solid rgba(103, 199, 255, 0.20);
+      color: rgba(247, 243, 236, 0.9);
+      padding: 0.6rem 1rem;
+      border-radius: 2px;
+      text-decoration: none;
+      font-size: 0.8rem;
+      transition: background 0.2s;
+    }
+
+    .social-link:hover {
+      background: var(--sky);
+      color: white;
+    }
+
+    .contact-message {
+      background: rgba(103, 199, 255, 0.08);
+      border: 1px solid rgba(103, 199, 255, 0.16);
+      border-radius: 2px;
+      padding: 2.2rem;
+    }
+
+    .contact-message h3 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.7rem;
+      color: var(--sky-light);
+      margin-bottom: 1rem;
+    }
+
+    .contact-message p {
+      font-size: 0.93rem;
+      line-height: 1.75;
+      color: rgba(247, 243, 236, 0.75);
+      font-weight: 300;
+      margin-bottom: 1.4rem;
+    }
+
+    /* =========================================================
+       13. SHARED FOOTER
+       ========================================================= */
+    footer {
+      background: #08162d;
+      padding: 2.2rem 5vw;
+      border-top: 1px solid rgba(103, 199, 255, 0.18);
+      margin-top: auto;
+    }
+
+    .footer-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1.2rem;
+    }
+
+    .footer-logo {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--sky);
+      letter-spacing: 0.1em;
+    }
+
+    .footer-tagline {
+      font-size: 0.78rem;
+      color: rgba(247, 243, 236, 0.45);
+      font-style: italic;
+    }
+
+    .footer-right { text-align: right; }
+
+    .footer-social {
+      display: flex;
+      gap: 0.8rem;
+      justify-content: flex-end;
+      margin-bottom: 0.4rem;
+    }
+
+    .footer-social a {
+      color: rgba(247, 243, 236, 0.5);
+      font-size: 0.75rem;
+      text-decoration: none;
+    }
+
+    .footer-social a:hover { color: var(--sky); }
+
+    .footer-year {
+      font-size: 0.72rem;
+      color: rgba(247, 243, 236, 0.3);
+    }
+
+    /* =========================================================
+       14. MOBILE & TABLET RESPONSIVENESS
+       ========================================================= */
+    @media (max-width: 1000px) {
+      .about-grid,
+      .center-grid,
+      .contact-grid,
+      .championship-grid,
+      .babikora-inner {
+        grid-template-columns: 1fr;
+        gap: 35px;
+      }
+      .babikora-logo-wrap { order: -1; }
+      .arise-grid { grid-template-columns: repeat(3, 1fr); }
+      .programs-grid { grid-template-columns: 1fr; }
+      .impact-stats { grid-template-columns: repeat(2, 1fr); }
+      .gallery-grid { grid-template-columns: 1fr 1fr; }
+      .accomplishments { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 768px) {
+      .nav-links {
+        display: none;
+        position: absolute;
+        top: 64px;
+        left: 0;
+        right: 0;
+        background: rgba(10, 18, 35, 0.98);
+        flex-direction: column;
+        padding: 1.5rem 5vw;
+        gap: 1.2rem;
+        border-bottom: 1px solid rgba(103, 199, 255, 0.18);
+      }
+      .nav-links.open { display: flex; }
+      .hamburger { display: flex; }
+    }
+
+    @media (max-width: 640px) {
+      .arise-grid { grid-template-columns: 1fr 1fr; }
+      .gallery-grid { grid-template-columns: 1fr; grid-auto-rows: 220px; }
+      .gallery-item.wide { grid-column: span 1; }
+      .hero-stats { gap: 1.5rem; }
+    }
+  </style>
 </head>
 <body>
 
-  <!-- Shared Navigation Bar -->
+  <!-- ==================== NAVIGATION ==================== -->
   <nav>
-    <a class="nav-brand" href="index.html">
+    <a class="nav-brand" href="#home" data-page="home">
       <span class="nav-logo">A.R.I.S.E.</span>
       <img src="logo.png.jpeg" alt="A.R.I.S.E. Logo">
     </a>
     <ul class="nav-links" id="navLinks">
-      <li><a href="index.html">Home</a></li>
-      <li><a href="about.html">About</a></li>
-      <li><a href="programs.html">Programs</a></li>
-      <li><a href="babikora.html">Babikora Gute</a></li>
-      <li><a href="championship.html">Championship</a></li>
-      <li><a href="impact.html">Impact</a></li>
-      <li><a href="center.html">The Center</a></li>
-      <li><a href="contact.html" class="nav-cta">Contact</a></li>
+      <li><a href="#home" data-page="home" class="active-link">Home</a></li>
+      <li><a href="#about" data-page="about">About</a></li>
+      <li><a href="#programs" data-page="programs">Programs</a></li>
+      <li><a href="#babikora" data-page="babikora">Babikora Gute</a></li>
+      <li><a href="#championship" data-page="championship">Championship</a></li>
+      <li><a href="#impact" data-page="impact">Impact</a></li>
+      <li><a href="#center" data-page="center">The Center</a></li>
+      <li><a href="#contact" data-page="contact" class="nav-cta">Contact</a></li>
     </ul>
     <button class="hamburger" id="hamburgerBtn" aria-label="Menu">
       <span></span><span></span><span></span>
     </button>
   </nav>
 
-  <!-- Main Page Content -->
-  <main>
-${body_content}
-  </main>
+  <!-- ==================== PAGE 1: HOME ==================== -->
+  <section id="home" class="page active">
+    <div class="hero-bg"></div>
+    <div class="hero-inner">
+      <div class="hero-eyebrow">Gitega, Burundi  ·  Founded 2025</div>
+      <h1 class="hero-title">Building the leaders<br>Burundi <span>needs</span></h1>
+      <p class="hero-sub">A youth-led organization equipping young people with practical skills, civic confidence, and digital knowledge that traditional education often does not provide.</p>
+      <p class="hero-tagline">Come curious. Leave capable.</p>
+      <div class="hero-actions">
+        <a href="#programs" data-page="programs" class="btn-primary">Our Programs</a>
+        <a href="#contact" data-page="contact" class="btn-outline">Get Involved</a>
+      </div>
+      <div class="hero-stats">
+        <div class="hero-stat">
+          <div class="hero-stat-num">200+</div>
+          <div class="hero-stat-label">Students Trained</div>
+        </div>
+        <div class="hero-stat">
+          <div class="hero-stat-num">4</div>
+          <div class="hero-stat-label">Partner Schools</div>
+        </div>
+        <div class="hero-stat">
+          <div class="hero-stat-num">14</div>
+          <div class="hero-stat-label">Team Members</div>
+        </div>
+      </div>
+    </div>
+  </section>
 
-  <!-- Shared Footer -->
+  <!-- ==================== PAGE 2: ABOUT ==================== -->
+  <div id="about" class="page">
+    <section id="about-section" class="sub-section">
+      <div class="section-label">Who We Are</div>
+      <h2 class="section-title">Youth-led, <em>community-rooted</em></h2>
+      <div class="about-grid">
+        <div class="about-text">
+          <p>A.R.I.S.E. Initiative was founded in <strong>2025 by Tujenge Scholars Program (Cohort 9)</strong>. Our team of 14 young leaders brings experience in journalism, storytelling, community organizing, performance arts, and digital innovation.</p>
+          <p>Every member of our team knows sign language, and one member reads and writes Braille — reflecting our deep commitment to <strong>inclusion</strong> at every level of our work.</p>
+          <p>We believe Burundi's future depends on informed, confident, and empowered young people who have the tools and platforms to lead meaningful change.</p>
+        </div>
+        <div>
+          <div class="mission-box">
+            <h3>Our Mission</h3>
+            <p>To empower young Burundians with the skills, confidence, and platforms necessary to participate meaningfully in democratic processes and the 21st century economy.</p>
+          </div>
+          <div class="mission-box">
+            <h3>Our Vision</h3>
+            <p>A Burundi where every young person can advocate for themselves, engage respectfully with others, and contribute actively to sustainable national development.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="arise-framework" class="sub-section">
+      <div class="section-label">Our Framework</div>
+      <h2 class="section-title">The <em>A.R.I.S.E.</em> Approach</h2>
+      <div class="arise-grid">
+        <div class="arise-card">
+          <div class="arise-letter">A</div>
+          <div class="arise-word">Advocacy</div>
+          <div class="arise-desc">Helping youth use their voices for positive change in their communities and beyond.</div>
+        </div>
+        <div class="arise-card">
+          <div class="arise-letter">R</div>
+          <div class="arise-word">Respect</div>
+          <div class="arise-desc">Promoting peaceful, constructive dialogue across diverse communities and perspectives.</div>
+        </div>
+        <div class="arise-card">
+          <div class="arise-letter">I</div>
+          <div class="arise-word">Inclusion</div>
+          <div class="arise-desc">Promote inclusion among young people and erase assumptions and stereotypes on people with disabilities.</div>
+        </div>
+        <div class="arise-card">
+          <div class="arise-letter">S</div>
+          <div class="arise-word">Speaking</div>
+          <div class="arise-desc">Developing confident, persuasive communication skills for every platform and audience.</div>
+        </div>
+        <div class="arise-card">
+          <div class="arise-letter">E</div>
+          <div class="arise-word">Empowerment</div>
+          <div class="arise-desc">Preparing youth to lead initiatives that strengthen Burundi's sustainable development.</div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- ==================== PAGE 3: PROGRAMS ==================== -->
+  <section id="programs" class="page">
+    <div class="section-label">What We Do</div>
+    <h2 class="section-title">Programs that <em>transform</em></h2>
+    <div class="programs-grid">
+      <div class="program-card">
+        <div class="program-num">01</div>
+        <div class="program-title">Bridge the Skills Gap</div>
+        <ul class="program-items">
+          <li>Critical thinking & reasoning</li>
+          <li>Public speaking & debate</li>
+          <li>Evidence-based argumentation</li>
+          <li>Digital literacy</li>
+          <li>Constructive dialogue</li>
+        </ul>
+      </div>
+      <div class="program-card">
+        <div class="program-num">02</div>
+        <div class="program-title">Foster Civic Participation</div>
+        <ul class="program-items">
+          <li>Inter-school debate competitions</li>
+          <li>Weekly debate clubs</li>
+          <li>Panel discussions with policymakers</li>
+          <li>Gitega's first debate championship</li>
+        </ul>
+      </div>
+      <div class="program-card">
+        <div class="program-num">03</div>
+        <div class="program-title">Digital Economy Readiness</div>
+        <ul class="program-items">
+          <li>Cryptocurrency & digital finance</li>
+          <li>Artificial intelligence fundamentals</li>
+          <li>Freelancing & global market access</li>
+          <li>Financial inclusion tools</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== PAGE 4: BABIKORA GUTE ==================== -->
+  <section id="babikora" class="page">
+    <div class="babikora-inner">
+      <div>
+        <div class="section-label">Online Show</div>
+        <h2 class="section-title">Babikora <em>Gute?</em></h2>
+        <p class="babikora-desc"><strong style="color:var(--sky-light)">"Babikora Gute?"</strong> — meaning <em>"How do they do it?"</em> in Kirundi — is our inclusion-focused online show that spotlights the lived experiences of people with disabilities in Burundi. Every episode gives a voice to individuals who navigate daily life, work, and community with resilience and dignity.</p>
+        <p class="babikora-desc">The show challenges stigma, breaks down barriers, and builds bridges — showing society that people with disabilities are not problems to be solved, but partners to be embraced. By sharing their stories, we invite communities to listen, learn, and work <em>together</em> toward a truly inclusive Burundi.</p>
+        <p class="babikora-desc">Watch our episodes live and on-demand on Facebook and Instagram.</p>
+        <div class="babikora-badges">
+          <span class="badge">♿ Inclusion Focus</span>
+          <span class="badge">🎙️ Talk Show</span>
+          <span class="badge">📱 Online & Live</span>
+          <span class="badge">🆓 Free to Watch</span>
+        </div>
+        <div class="babikora-links">
+          <a href="https://www.facebook.com/profile.php?id=61584829377472" target="_blank" class="babikora-link fb">Watch on Facebook</a>
+          <a href="https://www.instagram.com/arise_initiative_2025?lqvp=OWtqZ2UwZmJudGR5&utm_source=qr" target="_blank" class="babikora-link ig">Watch on Instagram</a>
+        </div>
+      </div>
+      <div class="babikora-logo-wrap">
+        <img src="Babikora gute.jpg.jpg" alt="Babikora Gute Logo">
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== PAGE 5: CHAMPIONSHIP ==================== -->
+  <section id="championship" class="page">
+    <div class="section-label">1st Edition — January 2026</div>
+    <h2 class="section-title">Championnat <em>Interscolaire</em></h2>
+    <div class="championship-grid">
+      <div class="championship-poster">
+        <h4>1st Edition — 2026</h4>
+        <p>La parole des jeunes au service du changement</p>
+      </div>
+      <div class="championship-info">
+        <h3>Gitega's First Inter-School Debate Championship</h3>
+        <p>In January 2026, A.R.I.S.E. Initiative organized the first-ever inter-school students debate championship in Gitega — bringing together four schools in a celebration of young voices and ideas.</p>
+        <p>Under the theme <strong>"La parole des jeunes au service du changement"</strong> (Youth voice in service of change), students from four schools competed across two rounds of high-energy debate.</p>
+        <div class="champ-detail">
+          <span>🏫</span>
+          <p><strong>Participating Schools:</strong> Lycée Gitega (ENG) · ECOSO · CND · Lycée d'Excellence Musinzira</p>
+        </div>
+        <div class="champ-detail">
+          <span>📍</span>
+          <p><strong>Semi-Final:</strong> Gitega Study Space — January 10, 2026 at 13h30</p>
+        </div>
+        <div class="champ-detail">
+          <span>🏆</span>
+          <p><strong>Final:</strong> Alliance Française Gitega — January 17, 2026 at 14h30</p>
+        </div>
+        <div class="champ-detail">
+          <span>🎟️</span>
+          <p><strong>Entry:</strong> Free — open to all youth of Gitega</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== PAGE 6: IMPACT ==================== -->
+  <section id="impact" class="page">
+    <div class="section-label">Our Impact</div>
+    <h2 class="section-title">What we've <em>built</em></h2>
+    <div class="impact-stats">
+      <div class="impact-stat"><div class="impact-num">200+</div><div class="impact-label">Students Trained</div></div>
+      <div class="impact-stat"><div class="impact-num">4</div><div class="impact-label">Partner Schools with Debate Clubs</div></div>
+      <div class="impact-stat"><div class="impact-num">1st</div><div class="impact-label">Inter-School Championship in Gitega</div></div>
+      <div class="impact-stat"><div class="impact-num">4+</div><div class="impact-label">Strategic Partners</div></div>
+    </div>
+
+    <div class="gallery-title">From the field — our work in pictures</div>
+    <div class="gallery-grid">
+      <div class="gallery-item">
+        <img src="Ecoso.jpeg" alt="ECOSO debate team">
+        <div class="gallery-caption">Debate teams at the championship stage</div>
+      </div>
+      <div class="gallery-item">
+        <img src="ENG.jpeg" alt="Lycée Gitega ENG debate team">
+        <div class="gallery-caption">Debate teams at the championship stage</div>
+      </div>
+      <div class="gallery-item">
+        <img src="debate2.jpg.jpg" alt="ARISE team at the championship">
+        <div class="gallery-caption">Some of the ARISE team at the championship</div>
+      </div>
+      <div class="gallery-item wide">
+        <img src="Artists.jpeg" alt="Artists performing at an event">
+        <div class="gallery-caption">Artists performed at an event</div>
+      </div>
+      <div class="gallery-item">
+        <img src="debate1.jpg.jpg" alt="Judges team">
+        <div class="gallery-caption">Judges' team</div>
+      </div>
+      <div class="gallery-item wide">
+        <img src="Audiance.jpeg" alt="Audience at the venue">
+        <div class="gallery-caption">Audience gathered at the competition venue</div>
+      </div>
+    </div>
+
+    <div class="accomplishments">
+      <div class="accomplishment"><span>🏆</span><p>Organized Gitega's first inter-school debate championship</p></div>
+      <div class="accomplishment"><span>📻</span><p>Partnership with Radio Terimbere & Yaga Burundi</p></div>
+      <div class="accomplishment"><span>🏫</span><p>Permanent debate clubs in four boarding schools</p></div>
+      <div class="accomplishment"><span>📅</span><p>Weekly debate programming maintained since launch</p></div>
+      <div class="accomplishment"><span>🤟</span><p>All 14 team members fluent in sign language</p></div>
+      <div class="accomplishment"><span>🖨️</span><p>Partnerships with Imprimerie Ingoma & Gitega Study Space</p></div>
+    </div>
+  </section>
+
+  <!-- ==================== PAGE 7: THE CENTER ==================== -->
+  <div id="center" class="page">
+    <section id="center-section" class="sub-section">
+      <div class="section-label">Coming Soon</div>
+      <h2 class="section-title">Arise <em>Gitega Center</em></h2>
+      <div class="center-grid">
+        <div class="center-features">
+          <div class="center-feature"><div class="center-feature-icon">🌐</div><div class="center-feature-text"><h4>Free Daily Internet</h4><p>Starlink-powered connectivity, free for every young person who walks through the door.</p></div></div>
+          <div class="center-feature"><div class="center-feature-icon">🎙️</div><div class="center-feature-text"><h4>Weekly Panel Discussions</h4><p>Every Friday — conversations with professionals, policymakers, and entrepreneurs.</p></div></div>
+          <div class="center-feature"><div class="center-feature-icon">🤝</div><div class="center-feature-text"><h4>Monthly Networking Events</h4><p>Connecting youth with investors and business leaders shaping Burundi's economy.</p></div></div>
+          <div class="center-feature"><div class="center-feature-icon">💻</div><div class="center-feature-text"><h4>Digital Economy Workshops</h4><p>Hands-on training in the tools and skills of the global digital marketplace.</p></div></div>
+          <div class="center-feature"><div class="center-feature-icon">☕</div><div class="center-feature-text"><h4>Arise Café</h4><p>A social enterprise that funds the center's operations and keeps all programs free.</p></div></div>
+        </div>
+        <div class="center-highlight">
+          <span class="launch-badge">Launching Soon</span>
+          <h3>A permanent home for Gitega's youth</h3>
+          <p>The Arise Gitega Center is designed to be fully self-sustaining — so young people can access every program, every resource, and every opportunity without ever paying a participation fee.</p>
+          <p>One space. Unlimited potential.</p>
+          <a href="#contact" data-page="contact" class="btn-primary">Partner With Us</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="goals" class="sub-section">
+      <div class="section-label">2025 – 2030</div>
+      <h2 class="section-title">Strategic <em>goals</em></h2>
+      <div class="goals-timeline">
+        <div class="goal-item"><div class="goal-year">Near Term</div><div class="goal-text">Train <strong>500+ students annually</strong> across Gitega's schools and youth centers.</div></div>
+        <div class="goal-item"><div class="goal-year">2025</div><div class="goal-text">Launch and sustain the <strong>Arise Gitega Center</strong> as a self-funding youth hub.</div></div>
+        <div class="goal-item"><div class="goal-year">2026–2027</div><div class="goal-text">Expand A.R.I.S.E. programs to <strong>additional provinces</strong> across Burundi.</div></div>
+        <div class="goal-item"><div class="goal-year">2030</div><div class="goal-text">Reach <strong>10,000+ youth annually</strong> and influence civic education policy at the national level.</div></div>
+      </div>
+    </section>
+  </div>
+
+  <!-- ==================== PAGE 8: CONTACT ==================== -->
+  <section id="contact" class="page">
+    <div class="section-label">Get In Touch</div>
+    <h2 class="section-title">Let's <em>connect</em></h2>
+    <div class="contact-grid">
+      <div class="contact-info">
+        <div class="contact-item">
+          <span>📍</span>
+          <div class="contact-item-text"><label>Location</label><span>Gitega, Burundi</span></div>
+        </div>
+        <div class="contact-item">
+          <span>📧</span>
+          <div class="contact-item-text">
+            <label>Email</label>
+            <a href="mailto:arise.initiative@gmail.com">arise.initiative@gmail.com</a>
+            <a href="mailto:ariseb.org@gmail.com">ariseb.org@gmail.com</a>
+          </div>
+        </div>
+        <div class="contact-item">
+          <span>📞</span>
+          <div class="contact-item-text">
+            <label>Phone</label>
+            <a href="tel:+25766443032">+257 66 44 30 32</a>
+            <a href="tel:+25767897574">+257 67 89 75 74</a>
+          </div>
+        </div>
+        <div class="social-section">
+          <h4>Follow Us</h4>
+          <div class="social-links">
+            <a href="https://www.facebook.com/profile.php?id=61584829377472" target="_blank" class="social-link">Facebook</a>
+            <a href="https://www.instagram.com/arise_initiative_2025?lqvp=OWtqZ2UwZmJudGR5&utm_source=qr" target="_blank" class="social-link">Instagram</a>
+            <a href="https://www.linkedin.com/in/arise-initiative-1762203b5/" target="_blank" class="social-link">LinkedIn</a>
+          </div>
+        </div>
+      </div>
+      <div class="contact-message">
+        <h3>Partner with us to shape Burundi's future</h3>
+        <p>Whether you're a school, NGO, government body, investor, or individual who believes in the power of youth — we want to hear from you.</p>
+        <p>Together, we can build a Burundi where every young person has the tools to lead.</p>
+        <a href="mailto:arise.initiative@gmail.com" class="btn-primary">Send Us a Message</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== FOOTER ==================== -->
   <footer>
     <div class="footer-inner">
       <div class="footer-brand">
@@ -1265,303 +1462,69 @@ ${body_content}
     </div>
   </footer>
 
-  <script src="script.js"></script>
+  <!-- ==================== JAVASCRIPT (Page Switcher) ==================== -->
+  <script>
+    const allPages = document.querySelectorAll('.page');
+    const navLinks = document.querySelectorAll('.nav-links a');
+    const navMenu = document.getElementById('navLinks');
+    const hamburgerBtn = document.getElementById('hamburgerBtn');
+
+    function openPage(pageId, updateUrl) {
+      // Default to 'home' if pageId doesn't exist
+      const target = document.getElementById(pageId) ? pageId : 'home';
+
+      // Show only the selected page
+      allPages.forEach(function (page) {
+        if (page.id === target) {
+          page.classList.add('active');
+        } else {
+          page.classList.remove('active');
+        }
+      });
+
+      // Highlight the matching navigation item
+      navLinks.forEach(function (link) {
+        if (link.getAttribute('data-page') === target) {
+          link.classList.add('active-link');
+        } else {
+          link.classList.remove('active-link');
+        }
+      });
+
+      // Close mobile menu and scroll to top
+      navMenu.classList.remove('open');
+      window.scrollTo(0, 0);
+
+      // Update browser address bar (#about, #programs, etc.)
+      if (updateUrl) {
+        window.history.pushState(null, '', '#' + target);
+      }
+    }
+
+    // Handle clicks on any navigation link or button with data-page
+    document.querySelectorAll('[data-page]').forEach(function (button) {
+      button.addEventListener('click', function (event) {
+        event.preventDefault();
+        const chosenPage = button.getAttribute('data-page');
+        openPage(chosenPage, true);
+      });
+    });
+
+    // Handle mobile hamburger button
+    hamburgerBtn.addEventListener('click', function () {
+      navMenu.classList.toggle('open');
+    });
+
+    // Handle browser Back / Forward buttons
+    window.addEventListener('popstate', function () {
+      const currentHash = window.location.hash.replace('#', '') || 'home';
+      openPage(currentHash, false);
+    });
+
+    // Load the right page when first opening the site
+    const startingPage = window.location.hash.replace('#', '') || 'home';
+    openPage(startingPage, false);
+  </script>
+
 </body>
 </html>
-EOF
-}
-
-# 4. Generate all 8 HTML pages cleanly
-build_page "index.html" "A.R.I.S.E. Initiative — Gitega, Burundi" '    <section id="home">
-      <div class="hero-bg"></div>
-      <div class="hero-inner">
-        <div class="hero-content">
-          <div class="hero-eyebrow">Gitega, Burundi  ·  Founded 2025</div>
-          <h1 class="hero-title">Building the leaders<br>Burundi <span>needs</span></h1>
-          <p class="hero-sub">A youth-led organization equipping young people with practical skills, civic confidence, and digital knowledge that traditional education often does not provide.</p>
-          <p class="hero-tagline">Come curious. Leave capable.</p>
-          <div class="hero-actions">
-            <a href="programs.html" class="btn-primary">Our Programs</a>
-            <a href="contact.html" class="btn-outline">Get Involved</a>
-          </div>
-          <div class="hero-stats">
-            <div class="hero-stat">
-              <div class="hero-stat-num">200+</div>
-              <div class="hero-stat-label">Students Trained</div>
-            </div>
-            <div class="hero-stat">
-              <div class="hero-stat-num">4</div>
-              <div class="hero-stat-label">Partner Schools</div>
-            </div>
-            <div class="hero-stat">
-              <div class="hero-stat-num">14</div>
-              <div class="hero-stat-label">Team Members</div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>'
-
-build_page "about.html" "About — A.R.I.S.E. Initiative" '    <section id="about-section" class="sub-section">
-      <div class="section-label">Who We Are</div>
-      <h2 class="section-title">Youth-led, <em>community-rooted</em></h2>
-      <div class="about-grid fade-up">
-        <div class="about-text">
-          <p>A.R.I.S.E. Initiative was founded in <strong>2025 by Tujenge Scholars Program (Cohort 9)</strong>. Our team of 14 young leaders brings experience in journalism, storytelling, community organizing, performance arts, and digital innovation.</p>
-          <p>Every member of our team knows sign language, and one member reads and writes Braille — reflecting our deep commitment to <strong>inclusion</strong> at every level of our work.</p>
-          <p>We believe Burundi'\''s future depends on informed, confident, and empowered young people who have the tools and platforms to lead meaningful change.</p>
-        </div>
-        <div>
-          <div class="mission-box">
-            <h3>Our Mission</h3>
-            <p>To empower young Burundians with the skills, confidence, and platforms necessary to participate meaningfully in democratic processes and the 21st century economy.</p>
-          </div>
-          <div class="mission-box">
-            <h3>Our Vision</h3>
-            <p>A Burundi where every young person can advocate for themselves, engage respectfully with others, and contribute actively to sustainable national development.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section id="arise" class="sub-section">
-      <div class="section-label">Our Framework</div>
-      <h2 class="section-title">The <em>A.R.I.S.E.</em> Approach</h2>
-      <div class="arise-grid fade-up">
-        <div class="arise-card"><div class="arise-letter">A</div><div class="arise-word">Advocacy</div><div class="arise-desc">Helping youth use their voices for positive change in their communities and beyond.</div></div>
-        <div class="arise-card"><div class="arise-letter">R</div><div class="arise-word">Respect</div><div class="arise-desc">Promoting peaceful, constructive dialogue across diverse communities and perspectives.</div></div>
-        <div class="arise-card"><div class="arise-letter">I</div><div class="arise-word">Inclusion</div><div class="arise-desc">Promote inclusion among young people and erase assumptions and stereotypes on people with disabilities</div></div>
-        <div class="arise-card"><div class="arise-letter">S</div><div class="arise-word">Speaking</div><div class="arise-desc">Developing confident, persuasive communication skills for every platform and audience.</div></div>
-        <div class="arise-card"><div class="arise-letter">E</div><div class="arise-word">Empowerment</div><div class="arise-desc">Preparing youth to lead initiatives that strengthen Burundi'\''s sustainable development.</div></div>
-      </div>
-    </section>'
-
-build_page "programs.html" "Programs — A.R.I.S.E. Initiative" '    <section id="programs">
-      <div class="section-label">What We Do</div>
-      <h2 class="section-title">Programs that <em>transform</em></h2>
-      <div class="programs-grid fade-up">
-        <div class="program-card">
-          <div class="program-num">01</div>
-          <div class="program-title">Bridge the Skills Gap</div>
-          <ul class="program-items">
-            <li>Critical thinking & reasoning</li>
-            <li>Public speaking & debate</li>
-            <li>Evidence-based argumentation</li>
-            <li>Digital literacy</li>
-            <li>Constructive dialogue</li>
-          </ul>
-        </div>
-        <div class="program-card">
-          <div class="program-num">02</div>
-          <div class="program-title">Foster Civic Participation</div>
-          <ul class="program-items">
-            <li>Inter-school debate competitions</li>
-            <li>Weekly debate clubs</li>
-            <li>Panel discussions with policymakers</li>
-            <li>Gitega'\''s first debate championship</li>
-          </ul>
-        </div>
-        <div class="program-card">
-          <div class="program-num">03</div>
-          <div class="program-title">Digital Economy Readiness</div>
-          <ul class="program-items">
-            <li>Cryptocurrency & digital finance</li>
-            <li>Artificial intelligence fundamentals</li>
-            <li>Freelancing & global market access</li>
-            <li>Financial inclusion tools</li>
-          </ul>
-        </div>
-      </div>
-    </section>'
-
-build_page "babikora.html" "Babikora Gute? — A.R.I.S.E. Initiative" '    <section id="babikora">
-      <div class="babikora-inner fade-up">
-        <div>
-          <div class="section-label">Online Show</div>
-          <h2 class="section-title">Babikora <em>Gute?</em></h2>
-          <p class="babikora-desc"><strong style="color:var(--sky-light)">"Babikora Gute?"</strong> — meaning <em>"How do they do it?"</em> in Kirundi — is our inclusion-focused online show that spotlights the lived experiences of people with disabilities in Burundi. Every episode gives a voice to individuals who navigate daily life, work, and community with resilience and dignity.</p>
-          <p class="babikora-desc">The show challenges stigma, breaks down barriers, and builds bridges — showing society that people with disabilities are not problems to be solved, but partners to be embraced. By sharing their stories, we invite communities to listen, learn, and work <em>together</em> toward a truly inclusive Burundi.</p>
-          <p class="babikora-desc">Watch our episodes live and on-demand on Facebook and Instagram.</p>
-          <div class="babikora-badges">
-            <span class="badge">♿ Inclusion Focus</span>
-            <span class="badge">🎙️ Talk Show</span>
-            <span class="badge">📱 Online & Live</span>
-            <span class="badge">🆓 Free to Watch</span>
-          </div>
-          <div class="babikora-links">
-            <a href="https://www.facebook.com/profile.php?id=61584829377472" target="_blank" class="babikora-link fb">
-              <svg width="16" height="16" fill="white" viewBox="0 0 24 24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
-              Watch on Facebook
-            </a>
-            <a href="https://www.instagram.com/arise_initiative_2025?lqvp=OWtqZ2UwZmJudGR5&utm_source=qr" target="_blank" class="babikora-link ig">
-              <svg width="16" height="16" fill="white" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
-              Watch on Instagram
-            </a>
-          </div>
-        </div>
-        <div class="babikora-logo-wrap">
-          <img src="Babikora gute.jpg.jpg" alt="Babikora Gute Logo" class="babikora-logo">
-        </div>
-      </div>
-    </section>'
-
-build_page "championship.html" "Championship — A.R.I.S.E. Initiative" '    <section id="championship">
-      <div class="section-label">1st Edition — January 2026</div>
-      <h2 class="section-title">Championnat <em>Interscolaire</em></h2>
-      <div class="championship-grid fade-up">
-        <div class="championship-poster">
-        </div>
-        <div class="championship-info">
-          <h3>Gitega'\''s First Inter-School Debate Championship</h3>
-          <p>In January 2026, A.R.I.S.E. Initiative organized the first-ever inter-school students debate championship in Gitega — bringing together four schools in a celebration of young voices and ideas.</p>
-          <p>Under the theme <strong>"La parole des jeunes au service du changement"</strong> (Youth voice in service of change), students from four schools competed across two rounds of high-energy debate.</p>
-          <div class="champ-detail">
-            <div class="champ-detail-icon">🏫</div>
-            <p><strong>Participating Schools:</strong> Lycée Gitega (ENG) · ECOSO · CND · Lycée d'\''Excellence Musinzira</p>
-          </div>
-          <div class="champ-detail">
-            <div class="champ-detail-icon">📍</div>
-            <p><strong>Semi-Final:</strong> Gitega Study Space — January 10, 2026 at 13h30</p>
-          </div>
-          <div class="champ-detail">
-            <div class="champ-detail-icon">🏆</div>
-            <p><strong>Final:</strong> Alliance Française Gitega — January 17, 2026 at 14h30</p>
-          </div>
-          <div class="champ-detail">
-            <div class="champ-detail-icon">🎟️</div>
-            <p><strong>Entry:</strong> Free — open to all youth of Gitega</p>
-          </div>
-        </div>
-      </div>
-    </section>'
-
-build_page "impact.html" "Impact — A.R.I.S.E. Initiative" '    <section id="impact">
-      <div class="section-label">Our Impact</div>
-      <h2 class="section-title">What we'\''ve <em>built</em></h2>
-      <div class="impact-stats fade-up">
-        <div class="impact-stat"><div class="impact-num">200+</div><div class="impact-label">Students Trained</div></div>
-        <div class="impact-stat"><div class="impact-num">4</div><div class="impact-label">Partner Schools with Debate Clubs</div></div>
-        <div class="impact-stat"><div class="impact-num">1st</div><div class="impact-label">Inter-School Championship in Gitega</div></div>
-        <div class="impact-stat"><div class="impact-num">4+</div><div class="impact-label">Strategic Partners</div></div>
-      </div>
-
-      <div class="gallery-title">From the field — our work in pictures</div>
-      <div class="gallery-grid fade-up">
-        <div class="gallery-item">
-          <img src="Ecoso.jpeg" alt="Debate teams at the championship stage" class="gallery-photo">
-          <div class="gallery-caption">Debate teams at the championship stage</div>
-        </div>
-        <div class="gallery-item">
-          <img src="ENG.jpeg" alt="Debate teams at the championship stage" class="gallery-photo">
-          <div class="gallery-caption">Debate teams at the championship stage</div>
-        </div>
-        <div class="gallery-item">
-          <img src="debate2.jpg.jpg" alt="Some of the ARISE team at the championship" class="gallery-photo">
-          <div class="gallery-caption">Some of the ARISE team at the championship</div>
-        </div>
-        <div class="gallery-item wide">
-          <img src="Artists.jpeg" alt="Artists performed at an event" class="gallery-photo">
-          <div class="gallery-caption">Artists performed at an event</div>
-        </div>
-        <div class="gallery-item">
-          <img src="debate1.jpg.jpg" alt="Judges team" class="gallery-photo">
-          <div class="gallery-caption">Judges'\''s team</div>
-        </div>
-        <div class="gallery-item wide">
-          <img src="Audiance.jpeg" alt="Audience gathered at the competition venue" class="gallery-photo">
-          <div class="gallery-caption">Audience gathered at the competition venue</div>
-        </div>
-      </div>
-
-      <div class="accomplishments fade-up">
-        <div class="accomplishment"><div class="accomplishment-icon">🏆</div><p>Organized Gitega'\''s first inter-school debate championship</p></div>
-        <div class="accomplishment"><div class="accomplishment-icon">📻</div><p>Partnership with Radio Terimbere & Yaga Burundi</p></div>
-        <div class="accomplishment"><div class="accomplishment-icon">🏫</div><p>Permanent debate clubs in four boarding schools</p></div>
-        <div class="accomplishment"><div class="accomplishment-icon">📅</div><p>Weekly debate programming maintained since launch</p></div>
-        <div class="accomplishment"><div class="accomplishment-icon">🤟</div><p>All 14 team members fluent in sign language</p></div>
-        <div class="accomplishment"><div class="accomplishment-icon">🖨️</div><p>Partnerships with Imprimerie Ingoma & Gitega Study Space</p></div>
-      </div>
-    </section>'
-
-build_page "center.html" "The Center — A.R.I.S.E. Initiative" '    <section id="center-section" class="sub-section">
-      <div class="section-label">Coming Soon</div>
-      <h2 class="section-title">Arise <em>Gitega Center</em></h2>
-      <div class="center-grid fade-up">
-        <div class="center-features">
-          <div class="center-feature"><div class="center-feature-icon">🌐</div><div class="center-feature-text"><h4>Free Daily Internet</h4><p>Starlink-powered connectivity, free for every young person who walks through the door.</p></div></div>
-          <div class="center-feature"><div class="center-feature-icon">🎙️</div><div class="center-feature-text"><h4>Weekly Panel Discussions</h4><p>Every Friday — conversations with professionals, policymakers, and entrepreneurs.</p></div></div>
-          <div class="center-feature"><div class="center-feature-icon">🤝</div><div class="center-feature-text"><h4>Monthly Networking Events</h4><p>Connecting youth with investors and business leaders shaping Burundi'\''s economy.</p></div></div>
-          <div class="center-feature"><div class="center-feature-icon">💻</div><div class="center-feature-text"><h4>Digital Economy Workshops</h4><p>Hands-on training in the tools and skills of the global digital marketplace.</p></div></div>
-          <div class="center-feature"><div class="center-feature-icon">☕</div><div class="center-feature-text"><h4>Arise Café</h4><p>A social enterprise that funds the center'\''s operations and keeps all programs free.</p></div></div>
-        </div>
-        <div class="center-highlight">
-          <span class="launch-badge">Launching Soon</span>
-          <h3 style="margin-top:1.5rem">A permanent home for Gitega'\''s youth</h3>
-          <p>The Arise Gitega Center is designed to be fully self-sustaining — so young people can access every program, every resource, and every opportunity without ever paying a participation fee.</p>
-          <p>One space. Unlimited potential.</p>
-          <a href="contact.html" class="btn-primary">Partner With Us</a>
-        </div>
-      </div>
-    </section>
-
-    <section id="goals" class="sub-section">
-      <div class="section-label">2025 – 2030</div>
-      <h2 class="section-title">Strategic <em>goals</em></h2>
-      <div class="goals-timeline fade-up">
-        <div class="goal-item"><div class="goal-year">Near Term</div><div class="goal-text">Train <strong>500+ students annually</strong> across Gitega'\''s schools and youth centers.</div></div>
-        <div class="goal-item"><div class="goal-year">2025</div><div class="goal-text">Launch and sustain the <strong>Arise Gitega Center</strong> as a self-funding youth hub.</div></div>
-        <div class="goal-item"><div class="goal-year">2026–2027</div><div class="goal-text">Expand A.R.I.S.E. programs to <strong>additional provinces</strong> across Burundi.</div></div>
-        <div class="goal-item"><div class="goal-year">2030</div><div class="goal-text">Reach <strong>10,000+ youth annually</strong> and influence civic education policy at the national level.</div></div>
-      </div>
-    </section>'
-
-build_page "contact.html" "Contact — A.R.I.S.E. Initiative" '    <section id="contact">
-      <div class="section-label">Get In Touch</div>
-      <h2 class="section-title">Let'\''s <em>connect</em></h2>
-      <div class="contact-grid fade-up">
-        <div class="contact-info">
-          <div class="contact-item">
-            <div class="contact-icon">📍</div>
-            <div class="contact-item-text"><label>Location</label><span>Gitega, Burundi</span></div>
-          </div>
-          <div class="contact-item">
-            <div class="contact-icon">📧</div>
-            <div class="contact-item-text">
-              <label>Email</label>
-              <a href="mailto:arise.initiative@gmail.com">arise.initiative@gmail.com</a>
-              <a href="mailto:ariseb.org@gmail.com">ariseb.org@gmail.com</a>
-            </div>
-          </div>
-          <div class="contact-item">
-            <div class="contact-icon">📞</div>
-            <div class="contact-item-text">
-              <label>Phone</label>
-              <a href="tel:+25766443032">+257 66 44 30 32</a>
-              <a href="tel:+25767897574">+257 67 89 75 74</a>
-            </div>
-          </div>
-          <div class="social-section">
-            <h4>Follow Us</h4>
-            <div class="social-links">
-              <a href="https://www.facebook.com/profile.php?id=61584829377472" target="_blank" class="social-link">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M22 12c0-5.52-4.48-10-10-10S2 6.48 2 12c0 4.84 3.44 8.86 8 9.8v-6.93H7.9v-2.87H10V9.41c0-2.07 1.23-3.22 3.11-3.22.9 0 1.84.16 1.84.16v2.02h-1.04c-1.03 0-1.35.64-1.35 1.29v1.55h2.3l-.37 2.87h-1.93v6.93c4.56-.94 8-4.96 8-9.8z"/></svg>
-              </a>
-              <a href="https://www.instagram.com/arise_initiative_2025?lqvp=OWtqZ2UwZmJudGR5&utm_source=qr" target="_blank" class="social-link">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M7 2C4.24 2 2 4.24 2 7v10c0 2.76 2.24 5 5 5h10c2.76 0 5-2.24 5-5V7c0-2.76-2.24-5-5-5H7zm10 2c1.65 0 3 1.35 3 3v10c0 1.65-1.35 3-3 3H7c-1.65 0-3-1.35-3-3V7c0-1.65 1.35-3 3-3h10zm-5 3a5 5 0 100 10 5 5 0 000-10zm0 2a3 3 0 110 6 3 3 0 010-6zm4.5-2a1.5 1.5 0 11-3.001-.001A1.5 1.5 0 0116.5 7z"/></svg>
-              </a>
-              <a href="https://www.linkedin.com/in/arise-initiative-1762203b5/" target="_blank" class="social-link">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5C4.98 4.88 3.87 6 2.5 6S0 4.88 0 3.5 1.12 1 2.5 1 4.98 2.12 4.98 3.5zM0 8h5v13H0V8zm7.5 0h4.7v1.8h.07c.65-1.2 2.24-2.46 4.6-2.46 4.9 0 5.8 3.23 5.8 7.4V21H17v-6.4c0-1.53-.03-3.5-2.13-3.5-2.13 0-2.46 1.66-2.46 3.38V21H7.5V8z"/></svg>
-              </a>
-            </div>
-          </div>
-        </div>
-        <div class="contact-message">
-          <h3>Partner with us to shape Burundi'\''s future</h3>
-          <p>Whether you'\''re a school, NGO, government body, investor, or individual who believes in the power of youth — we want to hear from you.</p>
-          <p>Together, we can build a Burundi where every young person has the tools to lead.</p>
-          <a href="mailto:arise.initiative@gmail.com" class="btn-primary">Send Us a Message</a>
-        </div>
-      </div>
-    </section>'
-
-echo "✅ All 10 files (style.css, script.js, and 8 HTML pages) have been created!"
