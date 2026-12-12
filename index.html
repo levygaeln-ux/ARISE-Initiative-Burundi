@@ -16,8 +16,24 @@
     --surface: #eef4fb; --surface-alt: #ffffff;
     --border: rgba(15, 30, 60, 0.08); --shadow: 0 24px 80px rgba(10, 20, 45, 0.08);
   }
-  html { scroll-behavior: smooth; }
-  body { font-family: 'DM Sans', sans-serif; background: linear-gradient(180deg, var(--cream) 0%, #e8edf4 100%); color: var(--text); overflow-x: hidden; }
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: linear-gradient(180deg, var(--cream) 0%, #e8edf4 100%);
+    color: var(--text);
+    overflow-x: hidden;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* PAGE VIEW SYSTEM */
+  .page-view { display: none; flex: 1; animation: pageFadeIn 0.35s ease; }
+  .page-view.active-page { display: block; }
+  #home.page-view.active-page { display: flex; }
+  @keyframes pageFadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
 
   /* NAV */
   nav {
@@ -30,18 +46,18 @@
   .nav-brand { display: flex; align-items: center; gap: 12px; text-decoration: none; }
   .nav-brand img { width: 42px; height: 42px; border-radius: 50%; object-fit: cover; }
   .nav-logo { font-family: 'Cormorant Garamond', serif; font-weight: 700; font-size: 1.3rem; color: var(--gold-light); letter-spacing: 0.1em; }
-  .nav-links { display: flex; gap: 2rem; list-style: none; }
-  .nav-links a { color: rgba(247,243,236,0.8); text-decoration: none; font-size: 0.78rem; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; transition: color 0.2s; }
-  .nav-links a:hover { color: var(--gold-light); }
-  .nav-cta { background: var(--gold); color: var(--white) !important; padding: 0.4rem 1.1rem; border-radius: 2px; transition: background 0.2s !important; }
-  .nav-cta:hover { background: var(--gold-light) !important; color: var(--green-dark) !important; }
+  .nav-links { display: flex; gap: 2rem; list-style: none; align-items: center; }
+  .nav-links a { color: rgba(247,243,236,0.8); text-decoration: none; font-size: 0.78rem; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; transition: color 0.2s; padding-bottom: 4px; border-bottom: 2px solid transparent; }
+  .nav-links a:hover, .nav-links a.active-link { color: var(--gold-light); border-bottom-color: var(--gold); }
+  .nav-cta { background: var(--gold); color: var(--white) !important; padding: 0.4rem 1.1rem !important; border-radius: 2px; border-bottom: none !important; transition: background 0.2s !important; }
+  .nav-cta:hover, .nav-cta.active-link { background: var(--gold-light) !important; color: var(--green-dark) !important; }
   .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; background: none; border: none; padding: 4px; }
   .hamburger span { width: 24px; height: 2px; background: var(--gold-light); display: block; transition: 0.3s; }
 
   /* HERO */
   #home {
-    min-height: 100vh; background: linear-gradient(180deg, var(--hero-start), var(--hero-end));
-    display: flex; flex-direction: column; justify-content: center;
+    min-height: calc(100vh - 80px); background: linear-gradient(180deg, var(--hero-start), var(--hero-end));
+    flex-direction: column; justify-content: center;
     position: relative; overflow: hidden; padding: 120px 5vw 80px;
   }
   .hero-bg {
@@ -53,19 +69,8 @@
     background-size: auto, auto, 90px 90px, 90px 90px;
     pointer-events: none;
   }
-  /* Hero right — collage of real photos */
   .hero-inner { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 60px; position: relative; max-width: 1200px; }
   .hero-content { position: relative; }
-  .hero-photo-collage {
-    position: relative; height: 500px;
-    display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; gap: 10px;
-    border-radius: 4px; overflow: hidden;
-  }
-  .hero-photo-collage img {
-    width: 100%; height: 100%; object-fit: cover; transition: transform 0.4s;
-  }
-  .hero-photo-collage img:hover { transform: scale(1.04); }
-  .hero-photo-collage .span2 { grid-column: 1 / -1; }
   .hero-eyebrow { display: inline-flex; align-items: center; gap: 0.6rem; font-size: 0.72rem; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; color: var(--gold); margin-bottom: 1.5rem; }
   .hero-eyebrow::before { content: ''; display: block; width: 28px; height: 1px; background: var(--gold); }
   .hero-title { font-family: 'Cormorant Garamond', serif; font-size: clamp(2.8rem, 5.5vw, 5.5rem); font-weight: 300; line-height: 1.05; color: var(--cream); margin-bottom: 1.2rem; }
@@ -83,15 +88,16 @@
   .btn-outline { background: transparent; color: var(--cream); padding: 0.8rem 1.8rem; font-family: 'DM Sans', sans-serif; font-size: 0.8rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; text-decoration: none; border: 1px solid rgba(247,243,236,0.3); border-radius: 2px; transition: border-color 0.2s, color 0.2s, transform 0.2s; display: inline-block; }
   .btn-outline:hover { border-color: var(--gold); color: var(--gold); transform: translateY(-1px); }
 
-  /* SECTIONS */
-  section { padding: 90px 5vw; }
+  /* SECTIONS (Extra top padding accounts for fixed navbar on standalone pages) */
+  section { padding: 120px 5vw 90px; min-height: calc(100vh - 80px); }
+  .sub-section { padding: 90px 5vw; min-height: auto; }
   .section-label { display: inline-flex; align-items: center; gap: 0.6rem; font-size: 0.7rem; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; color: var(--green); margin-bottom: 1rem; }
   .section-label::before { content: ''; display: block; width: 22px; height: 1px; background: var(--green); }
   .section-title { font-family: 'Cormorant Garamond', serif; font-size: clamp(2rem, 3.5vw, 3.2rem); font-weight: 400; line-height: 1.15; color: var(--green-dark); margin-bottom: 1.5rem; }
   .section-title em { font-style: italic; color: var(--gold); }
 
   /* ABOUT */
-  #about { background: var(--surface); }
+  #about-section { background: var(--surface); }
   .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 70px; align-items: start; margin-top: 50px; }
   .about-text p { font-size: 1rem; line-height: 1.8; color: var(--text-mid); margin-bottom: 1.1rem; font-weight: 300; }
   .about-text strong { color: var(--green-dark); font-weight: 600; }
@@ -114,7 +120,7 @@
   /* PROGRAMS */
   #programs { background: var(--surface); }
   .programs-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 1.8rem; margin-top: 50px; }
-  .program-card { border: 1px solid rgba(26,107,60,0.12); border-radius: 2px; padding: 2.2rem; transition: border-color 0.3s, box-shadow 0.3s; }
+  .program-card { background: var(--white); border: 1px solid rgba(26,107,60,0.12); border-radius: 2px; padding: 2.2rem; transition: border-color 0.3s, box-shadow 0.3s; }
   .program-card:hover { border-color: var(--green); box-shadow: 0 8px 40px rgba(26,107,60,0.08); }
   .program-num { font-family: 'Cormorant Garamond', serif; font-size: 3rem; font-weight: 300; color: rgba(201,146,42,0.2); line-height: 1; margin-bottom: 0.8rem; }
   .program-title { font-family: 'Cormorant Garamond', serif; font-size: 1.5rem; font-weight: 600; color: var(--green-dark); margin-bottom: 1rem; }
@@ -183,10 +189,10 @@
   .accomplishment p { font-size: 0.88rem; color: var(--text-mid); font-weight: 300; line-height: 1.5; }
 
   /* CENTER */
-  #center { background: var(--green-dark); position: relative; overflow: hidden; }
-  #center::before { content: ''; position: absolute; inset: 0; background-image: radial-gradient(circle at 80% 50%, rgba(201,146,42,0.1) 0%, transparent 50%), linear-gradient(rgba(201,146,42,0.03) 1px, transparent 1px), linear-gradient(90deg, rgba(201,146,42,0.03) 1px, transparent 1px); background-size: auto, 60px 60px, 60px 60px; pointer-events: none; }
-  #center .section-label { color: var(--gold); } #center .section-label::before { background: var(--gold); }
-  #center .section-title { color: var(--cream); }
+  #center-section { background: var(--green-dark); position: relative; overflow: hidden; }
+  #center-section::before { content: ''; position: absolute; inset: 0; background-image: radial-gradient(circle at 80% 50%, rgba(201,146,42,0.1) 0%, transparent 50%), linear-gradient(rgba(201,146,42,0.03) 1px, transparent 1px), linear-gradient(90deg, rgba(201,146,42,0.03) 1px, transparent 1px); background-size: auto, 60px 60px, 60px 60px; pointer-events: none; }
+  #center-section .section-label { color: var(--gold); } #center-section .section-label::before { background: var(--gold); }
+  #center-section .section-title { color: var(--cream); }
   .center-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 70px; align-items: center; margin-top: 50px; position: relative; }
   .center-features { display: flex; flex-direction: column; gap: 1rem; }
   .center-feature { display: flex; align-items: flex-start; gap: 1rem; padding: 1.1rem 1.4rem; background: rgba(103,199,255,0.08); border: 1px solid rgba(103,199,255,0.18); border-radius: 2px; transition: background 0.2s, border-color 0.2s; }
@@ -230,7 +236,7 @@
   .contact-message p { font-size: 0.93rem; line-height: 1.75; color: rgba(247,243,236,0.7); font-weight: 300; margin-bottom: 1.5rem; }
 
   /* FOOTER */
-  footer { background: #08162d; padding: 2.5rem 5vw; border-top: 1px solid rgba(103,199,255,0.18); }
+  footer { background: #08162d; padding: 2.5rem 5vw; border-top: 1px solid rgba(103,199,255,0.18); margin-top: auto; }
   .footer-inner { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1.5rem; }
   .footer-brand { display: flex; align-items: center; gap: 12px; }
   .footer-brand img { width: 44px; height: 44px; border-radius: 50%; object-fit: cover; }
@@ -249,7 +255,6 @@
   /* RESPONSIVE */
   @media (max-width: 1000px) {
     .hero-inner { grid-template-columns: 1fr; }
-    .hero-photo-collage { height: 340px; }
     .about-grid, .center-grid, .contact-grid, .championship-grid { grid-template-columns: 1fr; gap: 40px; }
     .babikora-inner { grid-template-columns: 1fr; gap: 40px; }
     .babikora-logo-wrap { order: -1; }
@@ -259,12 +264,26 @@
     .gallery-grid { grid-template-columns: 1fr 1fr; }
     .accomplishments { grid-template-columns: 1fr; }
   }
+  @media (max-width: 768px) {
+    .nav-links {
+      display: none;
+      position: absolute;
+      top: 64px;
+      left: 0;
+      right: 0;
+      background: rgba(10, 18, 35, 0.98);
+      flex-direction: column;
+      padding: 1.5rem 5vw;
+      gap: 1.2rem;
+      border-bottom: 1px solid rgba(103,199,255,0.18);
+    }
+    .nav-links.open { display: flex; }
+    .hamburger { display: flex; }
+  }
   @media (max-width: 640px) {
     .arise-grid { grid-template-columns: 1fr 1fr; }
     .gallery-grid { grid-template-columns: 1fr; grid-auto-rows: 220px; }
     .gallery-item.tall, .gallery-item.wide { grid-column: span 1; grid-row: span 1; }
-    .nav-links { display: none; }
-    .hamburger { display: flex; }
     .hero-stats { gap: 1.5rem; }
   }
 </style>
@@ -273,36 +292,37 @@
 
 <!-- NAV -->
 <nav>
-  <a class="nav-brand" href="#home">
+  <a class="nav-brand" href="#home" data-page="home">
     <span class="nav-logo">A.R.I.S.E.</span>
     <img src="logo.png.jpeg" alt="A.R.I.S.E. Logo">
   </a>
-  <ul class="nav-links">
-    <li><a href="#about">About</a></li>
-    <li><a href="#programs">Programs</a></li>
-    <li><a href="#babikora">Babikora Gute</a></li>
-    <li><a href="#championship">Championship</a></li>
-    <li><a href="#impact">Impact</a></li>
-    <li><a href="#center">The Center</a></li>
-    <li><a href="#contact" class="nav-cta">Contact</a></li>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#home" data-page="home" class="active-link">Home</a></li>
+    <li><a href="#about" data-page="about">About</a></li>
+    <li><a href="#programs" data-page="programs">Programs</a></li>
+    <li><a href="#babikora" data-page="babikora">Babikora Gute</a></li>
+    <li><a href="#championship" data-page="championship">Championship</a></li>
+    <li><a href="#impact" data-page="impact">Impact</a></li>
+    <li><a href="#center" data-page="center">The Center</a></li>
+    <li><a href="#contact" data-page="contact" class="nav-cta">Contact</a></li>
   </ul>
-  <button class="hamburger" onclick="this.nextElementSibling&&null" aria-label="Menu">
+  <button class="hamburger" id="hamburgerBtn" aria-label="Menu">
     <span></span><span></span><span></span>
   </button>
 </nav>
 
-<!-- HERO -->
-<section id="home">
+<!-- PAGE 1: HOME -->
+<section id="home" class="page-view active-page">
   <div class="hero-bg"></div>
   <div class="hero-inner">
     <div class="hero-content">
-      <div class="hero-eyebrow">Gitega, Burundi &nbsp;·&nbsp; Founded 2025</div>
+      <div class="hero-eyebrow">Gitega, Burundi  ·  Founded 2025</div>
       <h1 class="hero-title">Building the leaders<br>Burundi <span>needs</span></h1>
       <p class="hero-sub">A youth-led organization equipping young people with practical skills, civic confidence, and digital knowledge that traditional education often does not provide.</p>
       <p class="hero-tagline">Come curious. Leave capable.</p>
       <div class="hero-actions">
-        <a href="#programs" class="btn-primary">Our Programs</a>
-        <a href="#contact" class="btn-outline">Get Involved</a>
+        <a href="#programs" data-page="programs" class="btn-primary">Our Programs</a>
+        <a href="#contact" data-page="contact" class="btn-outline">Get Involved</a>
       </div>
       <div class="hero-stats">
         <div class="hero-stat">
@@ -317,49 +337,50 @@
           <div class="hero-stat-num">14</div>
           <div class="hero-stat-label">Team Members</div>
         </div>
-      
-    
-  </div>
-</section>
-
-<!-- ABOUT -->
-<section id="about">
-  <div class="section-label">Who We Are</div>
-  <h2 class="section-title">Youth-led, <em>community-rooted</em></h2>
-  <div class="about-grid fade-up">
-    <div class="about-text">
-      <p>A.R.I.S.E. Initiative was founded in <strong> 2025 by Tujenge Scholars Program (Cohort 9)</strong>. Our team of 14 young leaders brings experience in journalism, storytelling, community organizing, performance arts, and digital innovation.</p>
-      <p>Every member of our team knows sign language, and one member reads and writes Braille — reflecting our deep commitment to <strong>inclusion</strong> at every level of our work.</p>
-      <p>We believe Burundi's future depends on informed, confident, and empowered young people who have the tools and platforms to lead meaningful change.</p>
-    </div>
-    <div>
-      <div class="mission-box">
-        <h3>Our Mission</h3>
-        <p>To empower young Burundians with the skills, confidence, and platforms necessary to participate meaningfully in democratic processes and the 21st century economy.</p>
-      </div>
-      <div class="mission-box">
-        <h3>Our Vision</h3>
-        <p>A Burundi where every young person can advocate for themselves, engage respectfully with others, and contribute actively to sustainable national development.</p>
       </div>
     </div>
   </div>
 </section>
 
-<!-- ARISE FRAMEWORK -->
-<section id="arise">
-  <div class="section-label">Our Framework</div>
-  <h2 class="section-title">The <em>A.R.I.S.E.</em> Approach</h2>
-  <div class="arise-grid fade-up">
-    <div class="arise-card"><div class="arise-letter">A</div><div class="arise-word">Advocacy</div><div class="arise-desc">Helping youth use their voices for positive change in their communities and beyond.</div></div>
-    <div class="arise-card"><div class="arise-letter">R</div><div class="arise-word">Respect</div><div class="arise-desc">Promoting peaceful, constructive dialogue across diverse communities and perspectives.</div></div>
-    <div class="arise-card"><div class="arise-letter">I</div><div class="arise-word">Inclusion</div><div class="arise-desc">Promote inclusion among young people and erase assumptions and stereotypes on people with disabilities</div></div>
-    <div class="arise-card"><div class="arise-letter">S</div><div class="arise-word">Speaking</div><div class="arise-desc">Developing confident, persuasive communication skills for every platform and audience.</div></div>
-    <div class="arise-card"><div class="arise-letter">E</div><div class="arise-word">Empowerment</div><div class="arise-desc">Preparing youth to lead initiatives that strengthen Burundi's sustainable development.</div></div>
-  </div>
-</section>
+<!-- PAGE 2: ABOUT + ARISE FRAMEWORK -->
+<div id="about" class="page-view">
+  <section id="about-section" class="sub-section" style="padding-top: 120px;">
+    <div class="section-label">Who We Are</div>
+    <h2 class="section-title">Youth-led, <em>community-rooted</em></h2>
+    <div class="about-grid fade-up">
+      <div class="about-text">
+        <p>A.R.I.S.E. Initiative was founded in <strong>2025 by Tujenge Scholars Program (Cohort 9)</strong>. Our team of 14 young leaders brings experience in journalism, storytelling, community organizing, performance arts, and digital innovation.</p>
+        <p>Every member of our team knows sign language, and one member reads and writes Braille — reflecting our deep commitment to <strong>inclusion</strong> at every level of our work.</p>
+        <p>We believe Burundi's future depends on informed, confident, and empowered young people who have the tools and platforms to lead meaningful change.</p>
+      </div>
+      <div>
+        <div class="mission-box">
+          <h3>Our Mission</h3>
+          <p>To empower young Burundians with the skills, confidence, and platforms necessary to participate meaningfully in democratic processes and the 21st century economy.</p>
+        </div>
+        <div class="mission-box">
+          <h3>Our Vision</h3>
+          <p>A Burundi where every young person can advocate for themselves, engage respectfully with others, and contribute actively to sustainable national development.</p>
+        </div>
+      </div>
+    </div>
+  </section>
 
-<!-- PROGRAMS -->
-<section id="programs">
+  <section id="arise" class="sub-section">
+    <div class="section-label">Our Framework</div>
+    <h2 class="section-title">The <em>A.R.I.S.E.</em> Approach</h2>
+    <div class="arise-grid fade-up">
+      <div class="arise-card"><div class="arise-letter">A</div><div class="arise-word">Advocacy</div><div class="arise-desc">Helping youth use their voices for positive change in their communities and beyond.</div></div>
+      <div class="arise-card"><div class="arise-letter">R</div><div class="arise-word">Respect</div><div class="arise-desc">Promoting peaceful, constructive dialogue across diverse communities and perspectives.</div></div>
+      <div class="arise-card"><div class="arise-letter">I</div><div class="arise-word">Inclusion</div><div class="arise-desc">Promote inclusion among young people and erase assumptions and stereotypes on people with disabilities</div></div>
+      <div class="arise-card"><div class="arise-letter">S</div><div class="arise-word">Speaking</div><div class="arise-desc">Developing confident, persuasive communication skills for every platform and audience.</div></div>
+      <div class="arise-card"><div class="arise-letter">E</div><div class="arise-word">Empowerment</div><div class="arise-desc">Preparing youth to lead initiatives that strengthen Burundi's sustainable development.</div></div>
+    </div>
+  </section>
+</div>
+
+<!-- PAGE 3: PROGRAMS -->
+<section id="programs" class="page-view">
   <div class="section-label">What We Do</div>
   <h2 class="section-title">Programs that <em>transform</em></h2>
   <div class="programs-grid fade-up">
@@ -367,8 +388,8 @@
       <div class="program-num">01</div>
       <div class="program-title">Bridge the Skills Gap</div>
       <ul class="program-items">
-        <li>Critical thinking &amp; reasoning</li>
-        <li>Public speaking &amp; debate</li>
+        <li>Critical thinking & reasoning</li>
+        <li>Public speaking & debate</li>
         <li>Evidence-based argumentation</li>
         <li>Digital literacy</li>
         <li>Constructive dialogue</li>
@@ -388,17 +409,17 @@
       <div class="program-num">03</div>
       <div class="program-title">Digital Economy Readiness</div>
       <ul class="program-items">
-        <li>Cryptocurrency &amp; digital finance</li>
+        <li>Cryptocurrency & digital finance</li>
         <li>Artificial intelligence fundamentals</li>
-        <li>Freelancing &amp; global market access</li>
+        <li>Freelancing & global market access</li>
         <li>Financial inclusion tools</li>
       </ul>
     </div>
   </div>
 </section>
 
-<!-- BABIKORA GUTE -->
-<section id="babikora">
+<!-- PAGE 4: BABIKORA GUTE -->
+<section id="babikora" class="page-view">
   <div class="babikora-inner fade-up">
     <div>
       <div class="section-label" style="color:var(--gold)"><span style="display:inline-block;width:22px;height:1px;background:var(--gold);margin-right:0.6rem;"></span>Online Show</div>
@@ -409,7 +430,7 @@
       <div class="babikora-badges">
         <span class="badge">♿ Inclusion Focus</span>
         <span class="badge">🎙️ Talk Show</span>
-        <span class="badge">📱 Online &amp; Live</span>
+        <span class="badge">📱 Online & Live</span>
         <span class="badge">🆓 Free to Watch</span>
       </div>
       <div class="babikora-links">
@@ -429,8 +450,8 @@
   </div>
 </section>
 
-<!-- CHAMPIONSHIP -->
-<section id="championship">
+<!-- PAGE 5: CHAMPIONSHIP -->
+<section id="championship" class="page-view">
   <div class="section-label">1st Edition — January 2026</div>
   <h2 class="section-title">Championnat <em>Interscolaire</em></h2>
   <div class="championship-grid fade-up">
@@ -460,8 +481,8 @@
   </div>
 </section>
 
-<!-- IMPACT + GALLERY -->
-<section id="impact">
+<!-- PAGE 6: IMPACT + GALLERY -->
+<section id="impact" class="page-view">
   <div class="section-label">Our Impact</div>
   <h2 class="section-title">What we've <em>built</em></h2>
   <div class="impact-stats fade-up">
@@ -473,85 +494,79 @@
 
   <div class="gallery-title">From the field — our work in pictures</div>
   <div class="gallery-grid fade-up">
-
     <div class="gallery-item">
       <img src="Ecoso.jpeg" alt="gallery photo" class="gallery-photo">
       <div class="gallery-caption">Debate teams at the championship stage</div>
     </div>
-    
     <div class="gallery-item">
       <img src="ENG.jpeg" alt="gallery photo" class="gallery-photo">
       <div class="gallery-caption">Debate teams at the championship stage</div>
     </div>
-    
     <div class="gallery-item">
       <img src="debate2.jpg.jpg" alt="gallery photo" class="gallery-photo">
-      <div class="gallery-caption"> Some of the ARISE team at the championship</div>
+      <div class="gallery-caption">Some of the ARISE team at the championship</div>
     </div>
-
     <div class="gallery-item wide">
       <img src="Artists.jpeg" alt="gallery photo" class="gallery-photo">
-     <div class="gallery-caption">Artists performed at an event</div>
+      <div class="gallery-caption">Artists performed at an event</div>
     </div>
-
     <div class="gallery-item">
       <img src="debate1.jpg.jpg" alt="gallery photo" class="gallery-photo">
-      <div class="gallery-caption">Judges's team </div>
+      <div class="gallery-caption">Judges's team</div>
     </div>
-
-    
     <div class="gallery-item wide">
       <img src="Audiance.jpeg" alt="gallery photo" class="gallery-photo">
-     <div class="gallery-caption">Audience gathered at the competition venue</div>
+      <div class="gallery-caption">Audience gathered at the competition venue</div>
     </div>
-    
+  </div>
 
   <div class="accomplishments fade-up" style="margin-top:2rem">
     <div class="accomplishment"><div class="accomplishment-icon">🏆</div><p>Organized Gitega's first inter-school debate championship</p></div>
-    <div class="accomplishment"><div class="accomplishment-icon">📻</div><p>Partnership with Radio Terimbere &amp; Yaga Burundi</p></div>
+    <div class="accomplishment"><div class="accomplishment-icon">📻</div><p>Partnership with Radio Terimbere & Yaga Burundi</p></div>
     <div class="accomplishment"><div class="accomplishment-icon">🏫</div><p>Permanent debate clubs in four boarding schools</p></div>
     <div class="accomplishment"><div class="accomplishment-icon">📅</div><p>Weekly debate programming maintained since launch</p></div>
     <div class="accomplishment"><div class="accomplishment-icon">🤟</div><p>All 14 team members fluent in sign language</p></div>
-    <div class="accomplishment"><div class="accomplishment-icon">🖨️</div><p>Partnerships with Imprimerie Ingoma &amp; Gitega Study Space</p></div>
+    <div class="accomplishment"><div class="accomplishment-icon">🖨️</div><p>Partnerships with Imprimerie Ingoma & Gitega Study Space</p></div>
   </div>
 </section>
 
-<!-- CENTER -->
-<section id="center">
-  <div class="section-label">Coming Soon</div>
-  <h2 class="section-title">Arise <em>Gitega Center</em></h2>
-  <div class="center-grid fade-up">
-    <div class="center-features">
-      <div class="center-feature"><div class="center-feature-icon">🌐</div><div class="center-feature-text"><h4>Free Daily Internet</h4><p>Starlink-powered connectivity, free for every young person who walks through the door.</p></div></div>
-      <div class="center-feature"><div class="center-feature-icon">🎙️</div><div class="center-feature-text"><h4>Weekly Panel Discussions</h4><p>Every Friday — conversations with professionals, policymakers, and entrepreneurs.</p></div></div>
-      <div class="center-feature"><div class="center-feature-icon">🤝</div><div class="center-feature-text"><h4>Monthly Networking Events</h4><p>Connecting youth with investors and business leaders shaping Burundi's economy.</p></div></div>
-      <div class="center-feature"><div class="center-feature-icon">💻</div><div class="center-feature-text"><h4>Digital Economy Workshops</h4><p>Hands-on training in the tools and skills of the global digital marketplace.</p></div></div>
-      <div class="center-feature"><div class="center-feature-icon">☕</div><div class="center-feature-text"><h4>Arise Café</h4><p>A social enterprise that funds the center's operations and keeps all programs free.</p></div></div>
+<!-- PAGE 7: THE CENTER + GOALS -->
+<div id="center" class="page-view">
+  <section id="center-section" class="sub-section" style="padding-top: 120px;">
+    <div class="section-label">Coming Soon</div>
+    <h2 class="section-title">Arise <em>Gitega Center</em></h2>
+    <div class="center-grid fade-up">
+      <div class="center-features">
+        <div class="center-feature"><div class="center-feature-icon">🌐</div><div class="center-feature-text"><h4>Free Daily Internet</h4><p>Starlink-powered connectivity, free for every young person who walks through the door.</p></div></div>
+        <div class="center-feature"><div class="center-feature-icon">🎙️</div><div class="center-feature-text"><h4>Weekly Panel Discussions</h4><p>Every Friday — conversations with professionals, policymakers, and entrepreneurs.</p></div></div>
+        <div class="center-feature"><div class="center-feature-icon">🤝</div><div class="center-feature-text"><h4>Monthly Networking Events</h4><p>Connecting youth with investors and business leaders shaping Burundi's economy.</p></div></div>
+        <div class="center-feature"><div class="center-feature-icon">💻</div><div class="center-feature-text"><h4>Digital Economy Workshops</h4><p>Hands-on training in the tools and skills of the global digital marketplace.</p></div></div>
+        <div class="center-feature"><div class="center-feature-icon">☕</div><div class="center-feature-text"><h4>Arise Café</h4><p>A social enterprise that funds the center's operations and keeps all programs free.</p></div></div>
+      </div>
+      <div class="center-highlight">
+        <span class="launch-badge">Launching Soon</span>
+        <h3 style="margin-top:1.5rem">A permanent home for Gitega's youth</h3>
+        <p>The Arise Gitega Center is designed to be fully self-sustaining — so young people can access every program, every resource, and every opportunity without ever paying a participation fee.</p>
+        <p>One space. Unlimited potential.</p>
+        <a href="#contact" data-page="contact" class="btn-primary">Partner With Us</a>
+      </div>
     </div>
-    <div class="center-highlight">
-      <span class="launch-badge">Launching Soon</span>
-      <h3 style="margin-top:1.5rem">A permanent home for Gitega's youth</h3>
-      <p>The Arise Gitega Center is designed to be fully self-sustaining — so young people can access every program, every resource, and every opportunity without ever paying a participation fee.</p>
-      <p>One space. Unlimited potential.</p>
-      <a href="#contact" class="btn-primary">Partner With Us</a>
+  </section>
+
+  <section id="goals" class="sub-section">
+    <div class="section-label">2025 – 2030</div>
+    <h2 class="section-title">Strategic <em>goals</em></h2>
+    <div class="goals-timeline fade-up">
+      <div class="goal-item"><div class="goal-year">Near Term</div><div class="goal-text">Train <strong>500+ students annually</strong> across Gitega's schools and youth centers.</div></div>
+      <div class="goal-item"><div class="goal-year">2025</div><div class="goal-text">Launch and sustain the <strong>Arise Gitega Center</strong> as a self-funding youth hub.</div></div>
+      <div class="goal-item"><div class="goal-year">2026–2027</div><div class="goal-text">Expand A.R.I.S.E. programs to <strong>additional provinces</strong> across Burundi.</div></div>
+      <div class="goal-item"><div class="goal-year">2030</div><div class="goal-text">Reach <strong>10,000+ youth annually</strong> and influence civic education policy at the national level.</div></div>
     </div>
-  </div>
-</section>
+  </section>
+</div>
 
-<!-- GOALS -->
-<section id="goals">
-  <div class="section-label">2025 – 2030</div>
-  <h2 class="section-title">Strategic <em>goals</em></h2>
-  <div class="goals-timeline fade-up">
-    <div class="goal-item"><div class="goal-year">Near Term</div><div class="goal-text">Train <strong>500+ students annually</strong> across Gitega's schools and youth centers.</div></div>
-    <div class="goal-item"><div class="goal-year">2025</div><div class="goal-text">Launch and sustain the <strong>Arise Gitega Center</strong> as a self-funding youth hub.</div></div>
-    <div class="goal-item"><div class="goal-year">2026–2027</div><div class="goal-text">Expand A.R.I.S.E. programs to <strong>additional provinces</strong> across Burundi.</div></div>
-    <div class="goal-item"><div class="goal-year">2030</div><div class="goal-text">Reach <strong>10,000+ youth annually</strong> and influence civic education policy at the national level.</div></div>
-  </div>
-</section>
-
-<!-- CONTACT -->
-<section id="contact">
+<!-- PAGE 8: CONTACT -->
+<section id="contact" class="page-view">
   <div class="section-label">Get In Touch</div>
   <h2 class="section-title">Let's <em>connect</em></h2>
   <div class="contact-grid fade-up">
@@ -578,29 +593,23 @@
       </div>
       <div class="social-section">
         <h4>Follow Us</h4>
-       <div class="social-links">
-  <a href="https://www.facebook.com/profile.php?id=61584829377472" target="_blank" class="social-link">
-    <!-- Facebook icon -->
-       <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
-      <path d="M22 12c0-5.52-4.48-10-10-10S2 6.48 2 12c0 4.84 3.44 8.86 8 9.8v-6.93H7.9v-2.87H10V9.41c0-2.07 1.23-3.22 3.11-3.22.9 0 1.84.16 1.84.16v2.02h-1.04c-1.03 0-1.35.64-1.35 1.29v1.55h2.3l-.37 2.87h-1.93v6.93c4.56-.94 8-4.96 8-9.8z"/>
-    </svg>
-  </a>
-
-  <a href="https://www.instagram.com/arise_initiative_2025?lqvp=OWtqZ2UwZmJudGR5&utm_source=qr" target="_blank" class="social-link">
-    <!-- Instagram icon -->
-       <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
-      <path d="M7 2C4.24 2 2 4.24 2 7v10c0 2.76 2.24 5 5 5h10c2.76 0 5-2.24 5-5V7c0-2.76-2.24-5-5-5H7zm10 2c1.65 0 3 1.35 3 3v10c0 1.65-1.35 3-3 3H7c-1.65 0-3-1.35-3-3V7c0-1.65 1.35-3 3-3h10zm-5 3a5 5 0 100 10 5 5 0 000-10zm0 2a3 3 0 110 6 3 3 0 010-6zm4.5-2a1.5 1.5 0 11-3.001-.001A1.5 1.5 0 0116.5 7z"/>
-    </svg>
-  </a>
-
-  <a href="https://www.linkedin.com/in/arise-initiative-1762203b5/" target="_blank" class="social-link">
-    <!-- LinkedIn icon -->
-   <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
-      <path d="M4.98 3.5C4.98 4.88 3.87 6 2.5 6S0 4.88 0 3.5 1.12 1 2.5 1 4.98 2.12 4.98 3.5zM0 8h5v13H0V8zm7.5 0h4.7v1.8h.07c.65-1.2 2.24-2.46 4.6-2.46 4.9 0 5.8 3.23 5.8 7.4V21H17v-6.4c0-1.53-.03-3.5-2.13-3.5-2.13 0-2.46 1.66-2.46 3.38V21H7.5V8z"/>
-    </svg>
-  </a>
-</div>
-
+        <div class="social-links">
+          <a href="https://www.facebook.com/profile.php?id=61584829377472" target="_blank" class="social-link">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M22 12c0-5.52-4.48-10-10-10S2 6.48 2 12c0 4.84 3.44 8.86 8 9.8v-6.93H7.9v-2.87H10V9.41c0-2.07 1.23-3.22 3.11-3.22.9 0 1.84.16 1.84.16v2.02h-1.04c-1.03 0-1.35.64-1.35 1.29v1.55h2.3l-.37 2.87h-1.93v6.93c4.56-.94 8-4.96 8-9.8z"/>
+            </svg>
+          </a>
+          <a href="https://www.instagram.com/arise_initiative_2025?lqvp=OWtqZ2UwZmJudGR5&utm_source=qr" target="_blank" class="social-link">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M7 2C4.24 2 2 4.24 2 7v10c0 2.76 2.24 5 5 5h10c2.76 0 5-2.24 5-5V7c0-2.76-2.24-5-5-5H7zm10 2c1.65 0 3 1.35 3 3v10c0 1.65-1.35 3-3 3H7c-1.65 0-3-1.35-3-3V7c0-1.65 1.35-3 3-3h10zm-5 3a5 5 0 100 10 5 5 0 000-10zm0 2a3 3 0 110 6 3 3 0 010-6zm4.5-2a1.5 1.5 0 11-3.001-.001A1.5 1.5 0 0116.5 7z"/>
+            </svg>
+          </a>
+          <a href="https://www.linkedin.com/in/arise-initiative-1762203b5/" target="_blank" class="social-link">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M4.98 3.5C4.98 4.88 3.87 6 2.5 6S0 4.88 0 3.5 1.12 1 2.5 1 4.98 2.12 4.98 3.5zM0 8h5v13H0V8zm7.5 0h4.7v1.8h.07c.65-1.2 2.24-2.46 4.6-2.46 4.9 0 5.8 3.23 5.8 7.4V21H17v-6.4c0-1.53-.03-3.5-2.13-3.5-2.13 0-2.46 1.66-2.46 3.38V21H7.5V8z"/>
+            </svg>
+          </a>
+        </div>
       </div>
     </div>
     <div class="contact-message">
@@ -631,10 +640,62 @@
 </footer>
 
 <script>
-  const observer = new IntersectionObserver((entries) => {
-    entries.forEach(el => { if (el.isIntersecting) el.target.classList.add('visible'); });
-  }, { threshold: 0.08 });
-  document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+  const pages = document.querySelectorAll('.page-view');
+  const navLinks = document.querySelectorAll('.nav-links a');
+  const navMenu = document.getElementById('navLinks');
+  const hamburgerBtn = document.getElementById('hamburgerBtn');
+
+  function showPage(pageId, pushHistory = true) {
+    const targetPage = document.getElementById(pageId) ? pageId : 'home';
+
+    // Hide all pages, show only the selected page
+    pages.forEach(page => {
+      page.classList.toggle('active-page', page.id === targetPage);
+    });
+
+    // Highlight active link in navbar
+    navLinks.forEach(link => {
+      link.classList.toggle('active-link', link.dataset.page === targetPage);
+    });
+
+    // Trigger fade-up animations inside the newly opened page
+    const activeSection = document.getElementById(targetPage);
+    activeSection.querySelectorAll('.fade-up').forEach(el => {
+      el.classList.remove('visible');
+      requestAnimationFrame(() => el.classList.add('visible'));
+    });
+
+    // Close mobile menu if open & jump to top
+    navMenu.classList.remove('open');
+    window.scrollTo({ top: 0, behavior: 'instant' });
+
+    if (pushHistory) {
+      history.pushState({ page: targetPage }, '', `#${targetPage}`);
+    }
+  }
+
+  // Intercept all internal [data-page] clicks
+  document.querySelectorAll('[data-page]').forEach(trigger => {
+    trigger.addEventListener('click', (e) => {
+      e.preventDefault();
+      showPage(trigger.dataset.page);
+    });
+  });
+
+  // Mobile hamburger toggle
+  hamburgerBtn.addEventListener('click', () => {
+    navMenu.classList.toggle('open');
+  });
+
+  // Handle browser Back / Forward buttons
+  window.addEventListener('popstate', () => {
+    const hashPage = window.location.hash.replace('#', '') || 'home';
+    showPage(hashPage, false);
+  });
+
+  // Initial page load (respects URL hash if someone opens e.g. index.html#contact)
+  const initialPage = window.location.hash.replace('#', '') || 'home';
+  showPage(initialPage, false);
 </script>
 </body>
 </html>
